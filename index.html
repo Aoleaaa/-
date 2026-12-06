@@ -1,0 +1,235 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14161d">
+<title>星布谷地 · 菜谱查询</title>
+<style>
+:root{--bg:#14161d;--panel:#1c1f29;--panel2:#232735;--line:#2e3342;--text:#e8eaf0;--dim:#9aa2b5;--accent:#7c9cff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;padding:0 0 40px;min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+header{padding:20px 0 8px}
+h1{font-size:20px;margin:0 0 4px;letter-spacing:.5px}
+h1 span{color:var(--accent)}
+.sub{color:var(--dim);font-size:12.5px}
+.searchbar{position:sticky;top:0;z-index:20;background:linear-gradient(var(--bg) 74%,rgba(20,22,29,0));padding:10px 0 12px}
+input[type=search]{width:100%;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:16px;outline:none}
+input[type=search]:focus{border-color:var(--accent);background:var(--panel2)}
+input[type=search]::placeholder{color:#6b7288}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--dim);font-size:13px;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#0f1220;font-weight:600}
+.meta{color:var(--dim);font-size:12.5px;padding:0 2px 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 15px;margin-bottom:10px}
+.card-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.idx{color:#5d6579;font-size:12px;font-variant-numeric:tabular-nums}
+.name{font-size:16.5px;font-weight:600}
+.cat{font-size:11px;padding:2px 7px;border-radius:6px;margin-left:auto;color:#0f1220;font-weight:600}
+.cat.sig{background:#7c9cff}.cat.ban{background:#f0a35e}.cat.sec{background:#9b7bd4;color:#fff}.cat.sim{background:#5fbf7e}
+.mats{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.mat{font-size:13px;padding:4px 9px;border-radius:8px;background:var(--panel2);border:1px solid transparent;color:#c9cede}
+.mat.q-p{color:#cbb0ff;border-color:#4a3a6b;background:#241f36}
+.mat.q-g{color:#f3ce7c;border-color:#5c4a20;background:#2c2617}
+.mat.c-red{color:#ff9d9d}.mat.c-green{color:#8fdcae}.mat.c-yellow{color:#f0d97a}
+.foot{display:flex;align-items:center;gap:10px;margin-top:10px;color:var(--dim);font-size:12.5px}
+.tool b{color:#cfd5e6;font-weight:500}
+.approx{color:#6b7288;font-size:11px}
+.eff{margin-left:auto;color:#c9a6ff;font-size:12px}
+button.copy{margin-left:auto;background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer}
+button.copy:active{background:var(--panel2)}
+.empty{text-align:center;color:var(--dim);padding:50px 20px;font-size:14px;line-height:1.9}
+.note{margin:16px 0 6px;padding:12px 14px;border-radius:12px;background:#1a1d26;border:1px dashed var(--line);color:#8c93a6;font-size:12.5px;line-height:1.75}
+.note b{color:#b9c0d2}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>星布谷地 · <span>菜谱查询</span></h1>
+    <div class="sub">搜菜名、搜材料、搜厨具都行 —— 比如输入「龙虾」看哪些菜要用</div>
+  </header>
+  <div class="searchbar">
+    <input id="q" type="search" placeholder="搜索：菜名 / 材料 / 厨具" autocomplete="off" enterkeyhint="search">
+  </div>
+  <div class="chips" id="chips">
+    <button class="chip on" data-cat="all">全部</button>
+    <button class="chip" data-cat="简单菜">简单菜</button>
+    <button class="chip" data-cat="招牌菜">招牌菜</button>
+    <button class="chip" data-cat="宴客菜">宴客菜</button>
+    <button class="chip" data-cat="秘制菜">秘制菜</button>
+  </div>
+  <div class="meta" id="meta"></div>
+  <div id="list"></div>
+  <div class="note">
+    <b>数据说明</b><br>
+    简单菜、招牌菜、宴客菜、秘制菜共 <b id="total"></b> 道已收录。简单菜一栏的厨具是按菜名归类推的（汤粥炖煮→煮锅、烤烘→烤箱、汁奶饮酿→榨汁机），个别可能有出入，以游戏内为准。<br>
+    材料前的「紫」「金」是最低品阶要求，低于该品阶做不出来。什锦系列要用「自由烹饪」；蛋、肉、奶在格连商店买。<br>
+    还差「奇迹盛宴」系列 —— 那是做饭时概率产出的，暂未收录。
+  </div>
+</div>
+<script>
+let DATA=[
+{n:"",t:"馥郁瓜果茶",c:"简单菜",m:["水果","水果"],w:"煮锅"},
+{n:"",t:"和煦花果茶",c:"简单菜",m:["水果/鲜花","鲜花"],w:"煮锅"},
+{n:"",t:"菌菇汤",c:"简单菜",m:["蘑菇","蘑菇"],w:"煮锅"},
+{n:"",t:"时鱼汤",c:"简单菜",m:["鱼类","鱼类"],w:"煮锅"},
+{n:"",t:"蒸海鲜",c:"简单菜",m:["海鲜","海鲜"],w:"煮锅"},
+{n:"",t:"谷物粥",c:"简单菜",m:["谷物","谷物"],w:"煮锅"},
+{n:"",t:"炒蟹贝",c:"简单菜",m:["贝类","蟹类"],w:"煮锅"},
+{n:"",t:"靓仔鱼虾汤",c:"简单菜",m:["海鱼","虾类"],w:"煮锅"},
+{n:"",t:"菌菇鲜鱼羹",c:"简单菜",m:["蘑菇","鱼类"],w:"煮锅"},
+{n:"",t:"汤汁番茄鱼",c:"简单菜",m:["番茄","河鱼"],w:"煮锅"},
+{n:"",t:"海胆龙虾汤",c:"简单菜",m:["龙虾","海胆"],w:"煮锅"},
+{n:"",t:"炒鲜蔬",c:"简单菜",m:["蔬菜","蔬菜"],w:"煮锅"},
+{n:"",t:"番茄龙虾汤",c:"简单菜",m:["番茄","龙虾"],w:"煮锅"},
+{n:"",t:"乡野粥",c:"简单菜",m:["蔬菜","谷物"],w:"煮锅"},
+{n:"",t:"拾贝粥",c:"简单菜",m:["贝类","谷物"],w:"煮锅"},
+{n:"",t:"果香鱼壶",c:"简单菜",m:["紫鱼类","水果"],w:"煮锅"},
+{n:"",t:"绚烂果汁",c:"简单菜",m:["水果","水果"],w:"榨汁机"},
+{n:"",t:"恬恬米果酿",c:"简单菜",m:["水果","谷物"],w:"榨汁机"},
+{n:"",t:"甘蔬米酪",c:"简单菜",m:["水稻/稻米","蔬菜"],w:"煮锅"},
+{n:"",t:"海鲜大铺面",c:"简单菜",m:["紫海鲜","小麦"],w:"煮锅"},
+{n:"",t:"暖暖阳汤面",c:"简单菜",m:["小麦","小麦"],w:"煮锅"},
+{n:"",t:"乡蔬小麦面",c:"简单菜",m:["小麦","蔬菜"],w:"煮锅"},
+{n:"",t:"胡萝卜炖肉",c:"简单菜",m:["紫胡萝卜","肉"],w:"煮锅"},
+{n:"",t:"绵绵麦奶",c:"简单菜",m:["紫小麦","奶"],w:"榨汁机"},
+{n:"",t:"果酥烤鱼",c:"简单菜",m:["水果","紫鱼"],w:"烤箱"},
+{n:"",t:"菠香煨鱼串",c:"简单菜",m:["鱼类","菠萝"],w:"烤箱"},
+{n:"",t:"蔬风烤鱼",c:"简单菜",m:["河鱼","蔬菜"],w:"烤箱"},
+{n:"",t:"海烩煸饭",c:"简单菜",m:["紫海鲜","谷物"],w:"煮锅"},
+{n:"",t:"炽汁多果烤串",c:"简单菜",m:["水果","水果"],w:"烤箱"},
+{n:"",t:"菠萝烩饭",c:"简单菜",m:["紫菠萝","谷物"],w:"煮锅"},
+{n:"",t:"麦烘蛋糕",c:"简单菜",m:["谷物","蛋"],w:"烤箱"},
+{n:"",t:"烤米布丁",c:"简单菜",m:["水稻/稻米","奶"],w:"烤箱"},
+{n:"",t:"沁凉水果面",c:"简单菜",m:["紫小麦","水果"],w:"煮锅"},
+{n:"",t:"四时蔬果汤",c:"简单菜",m:["紫水果","蔬菜"],w:"煮锅"},
+{n:"",t:"天然沙拉",c:"简单菜",m:["水果/鲜花","蘑菇"],w:"煮锅"},
+{n:"",t:"烈火萝萝",c:"简单菜",m:["菠萝","胡萝卜"],w:"煮锅"},
+{n:"",t:"花果罐罐奶",c:"简单菜",m:["水果/鲜花","奶"],w:"榨汁机"},
+{n:"",t:"肉饼蒸蛋",c:"简单菜",m:["肉","蛋"],w:"煮锅"},
+{n:"",t:"鲜果叻沙海鲜",c:"简单菜",m:["水果","海鲜"],w:"煮锅"},
+{n:"",t:"番茄烤薯饼",c:"简单菜",m:["土豆","番茄"],w:"烤箱"},
+{n:"",t:"蔬山土豆泥",c:"简单菜",m:["紫土豆","蔬菜"],w:"煮锅"},
+{n:"",t:"海鲜粥",c:"简单菜",m:["海鲜","谷物"],w:"煮锅"},
+{n:"",t:"青蔬果汁",c:"简单菜",m:["水果","蔬菜"],w:"榨汁机"},
+{n:"",t:"家常什锦砂锅",c:"简单菜",m:["荤菜/素菜","荤菜/素菜"],w:"煮锅",e:"需自由烹饪"},
+{n:"",t:"家常什锦烧烤",c:"简单菜",m:["荤菜/素菜","荤菜/素菜"],w:"烤箱",e:"需自由烹饪"},
+{n:"",t:"家常什锦饮",c:"简单菜",m:["荤菜/素菜","荤菜/素菜"],w:"榨汁机",e:"需自由烹饪"},
+{n:"",t:"珍稀什锦砂锅",c:"简单菜",m:["紫荤菜/素菜","荤菜/素菜"],w:"煮锅",e:"需自由烹饪"},
+{n:"",t:"珍稀什锦烧烤",c:"简单菜",m:["紫荤菜/素菜","荤菜/素菜"],w:"烤箱",e:"需自由烹饪"},
+{n:"",t:"珍稀什锦饮",c:"简单菜",m:["紫荤菜/素菜","荤菜/素菜"],w:"榨汁机",e:"需自由烹饪"},
+{n:"",t:"梦幻什锦砂锅",c:"简单菜",m:["金荤菜/素菜","荤菜/素菜"],w:"煮锅",e:"需自由烹饪"},
+{n:"",t:"梦幻什锦烧烤",c:"简单菜",m:["金荤菜/素菜","荤菜/素菜"],w:"烤箱",e:"需自由烹饪"},
+{n:"",t:"梦幻什锦饮",c:"简单菜",m:["金荤菜/素菜","荤菜/素菜"],w:"榨汁机",e:"需自由烹饪"},
+
+{n:"004",t:"刺锅海胆蒸蛋",c:"招牌菜",m:["紫海胆","蟹类","蛋"],w:"煮锅"},
+{n:"005",t:"满满大烩菜",c:"招牌菜",m:["紫玉米","蘑菇","蔬菜"],w:"煮锅"},
+{n:"007",t:"梦幻锦绣香蔬宴",c:"招牌菜",m:["金蔬菜","竹笋","鲜花"],w:"煮锅"},
+{n:"009",t:"茄茄擂辣饭",c:"招牌菜",m:["紫茄子","辣椒","稻米"],w:"煮锅"},
+{n:"013",t:"梦幻双色升鱼宴",c:"招牌菜",m:["金淡水鱼","绿蔬菜","红蔬菜"],w:"煮锅"},
+{n:"016",t:"番笋红宋汤",c:"招牌菜",m:["紫番茄","竹笋","土豆"],w:"煮锅"},
+{n:"022",t:"辣龙虾过海",c:"招牌菜",m:["紫龙虾","辣椒","水果"],w:"煮锅"},
+{n:"024",t:"炙鱼烤虾贝",c:"招牌菜",m:["紫海鱼","虾类","贝类"],w:"烤箱"},
+{n:"027",t:"水果烤虾拼盘",c:"招牌菜",m:["紫虾类","虾类","水果"],w:"烤箱"},
+{n:"028",t:"海岸风情烤串",c:"招牌菜",m:["紫海鲜","水果类","肉"],w:"烤箱"},
+{n:"029",t:"梦幻奇迹蒜龙虾",c:"招牌菜",m:["金龙虾","大蒜","蔬菜","贝类"],w:"烤箱"},
+{n:"041",t:"鲜笃鱼汤",c:"招牌菜",m:["紫鱼类","蔬菜","竹笋"],w:"煮锅"},
+{n:"042",t:"珍蟹腌笃鲜",c:"招牌菜",m:["紫蟹类","竹笋","竹笋"],w:"煮锅"},
+{n:"046",t:"花香蜜瓜派",c:"招牌菜",m:["紫甜瓜","鲜花","小麦"],w:"煮锅"},
+{n:"053",t:"草莓奶蛋糕",c:"招牌菜",m:["草莓","小麦","奶"],w:"烤箱"},
+{n:"056",t:"香米糕",c:"招牌菜",m:["谷物","稻米","奶"],w:"烤箱"},
+{n:"063",t:"蒜香流心奶面包",c:"招牌菜",m:["紫大蒜","谷物","奶"],w:"烤箱"},
+{n:"068",t:"甜瓜花茶",c:"招牌菜",m:["甜瓜","甜瓜","鲜花"],w:"煮锅"},
+{n:"072",t:"漫香果麦奶",c:"招牌菜",m:["紫水果","小麦","奶"],w:"榨汁机"},
+{n:"076",t:"禾夏米麦奶",c:"招牌菜",m:["小麦","稻米","奶"],w:"榨汁机"},
+{n:"077",t:"珍蔬麦饮",c:"招牌菜",m:["紫蔬菜","小麦","小麦"],w:"榨汁机"},
+{n:"078",t:"禾夏果米酿",c:"招牌菜",m:["稻米","苹果","李子"],w:"榨汁机"},
+{n:"080",t:"多彩萃蔬汁",c:"招牌菜",m:["红水果","绿蔬菜","黄水果"],w:"榨汁机"},
+{n:"083",t:"塔法果一杯",c:"招牌菜",m:["牛油果","芒果","仙人掌果"],w:"榨汁机"},
+{n:"087",t:"裹裹虾炸鱼",c:"招牌菜",m:["紫虾类","鱼类","谷物"],w:"煮锅"},
+{n:"088",t:"梦幻三仙过海鱼",c:"招牌菜",m:["金海鱼","蘑菇","番茄"],w:"煮锅"},
+{n:"091",t:"果蔬沙拉",c:"招牌菜",m:["黄水果","红水果","绿水果"],w:"煮锅"},
+{n:"093",t:"握鱼大手卷",c:"招牌菜",m:["紫稻米","海鱼","蔬菜"],w:"煮锅"},
+{n:"097",t:"晶彩蒸鱼饭",c:"招牌菜",m:["紫淡水鱼","稻米","蔬菜"],w:"煮锅"},
+{n:"101",t:"番茄炸鱼披萨",c:"招牌菜",m:["番茄","鱼类","小麦"],w:"烤箱"},
+{n:"103",t:"美味海风披萨",c:"招牌菜",m:["紫小麦","海鲜","蔬菜"],w:"烤箱"},
+{n:"105",t:"田园蔬荟披萨",c:"招牌菜",m:["蘑菇","小麦","黄瓜"],w:"烤箱"},
+{n:"107",t:"鱼蔬大拉面",c:"招牌菜",m:["紫小麦","鱼类","蔬菜"],w:"煮锅"},
+
+{n:"003",t:"梦幻海岸虾鱼筵",c:"宴客菜",m:["金虾类","鱼类","蔬菜","蘑菇"],w:"煮锅"},
+{n:"011",t:"梦幻鲜风龙虾锅",c:"宴客菜",m:["紫龙虾","淡水鱼","贝类","蘑菇"],w:"煮锅"},
+{n:"014",t:"梦幻海贝海鲜烩",c:"宴客菜",m:["金贝类","龙虾","蘑菇","蟹类"],w:"煮锅"},
+{n:"032",t:"时蔬烧烤派对",c:"宴客菜",m:["紫土豆","紫番茄","紫胡萝卜","紫黄瓜"],w:"烤箱"},
+{n:"054",t:"三色果米糕",c:"宴客菜",m:["紫稻米","绿水果","红水果","黄水果"],w:"烤箱"},
+{n:"061",t:"梦幻草莓奶蛋糕",c:"宴客菜",m:["金草莓","奶","奶","小麦"],w:"烤箱"},
+{n:"062",t:"梦幻星莓漫游派",c:"宴客菜",m:["金蓝莓","小麦","鱼类","贝类"],w:"烤箱"},
+{n:"096",t:"多果流彩捞饭",c:"宴客菜",m:["紫谷物","绿水果","红水果","黄水果"],w:"煮锅"},
+{n:"098",t:"外婆菜饭",c:"宴客菜",m:["金稻米","番茄","胡萝卜","卷心菜"],w:"煮锅"},
+{n:"099",t:"梦幻鱼鲜寿司",c:"宴客菜",m:["金鱼类","稻米","稻米","蔬菜"],w:"煮锅"},
+{n:"100",t:"梦幻金玉满堂饭",c:"宴客菜",m:["金稻米","肉","蛋","蔬菜"],w:"煮锅"},
+{n:"106",t:"三色蔬焗饭",c:"宴客菜",m:["紫谷物","绿蔬菜","红蔬菜","黄蔬菜"],w:"烤箱"},
+{n:"111",t:"年糕菇蔬面",c:"宴客菜",m:["小麦","稻米","蘑菇","蔬菜"],w:"煮锅"},
+{n:"113",t:"梦幻番茄汤汁面",c:"宴客菜",m:["金番茄","小麦","大蒜","肉"],w:"煮锅"},
+
+{n:"秘制1",t:"甜饼果茶",c:"秘制菜",m:["小麦","水果"],w:"煮锅",e:""},
+{n:"秘制2",t:"竹香苹果冰",c:"秘制菜",m:["紫水果","竹笋"],w:"煮锅",e:"敲伐效果"},
+{n:"秘制3",t:"独角仙米面包",c:"秘制菜",m:["紫水稻","水果"],w:"烤箱",e:"敲伐效果"},
+{n:"秘制4",t:"红穗绛桃包",c:"秘制菜",m:["紫小麦","红水果"],w:"烤箱",e:"播洒效果"},
+{n:"秘制5",t:"桃香橙包",c:"秘制菜",m:["紫小麦","黄水果"],w:"煮锅",e:"播洒效果"},
+{n:"秘制6",t:"百香甜甜圈",c:"秘制菜",m:["紫水果","小麦"],w:"烤箱",e:""},
+{n:"秘制7",t:"卡拉红汁炖肉",c:"秘制菜",m:["紫荤菜","谷物"],w:"煮锅",e:"翻土效果"},
+{n:"秘制8",t:"露营方便烤鱼",c:"秘制菜",m:["紫鱼类","鱼类"],w:"烤箱",e:"钓鱼效果"}
+];
+const $q=document.getElementById('q'),$list=document.getElementById('list'),$meta=document.getElementById('meta'),$chips=document.getElementById('chips');
+let cat='all';
+document.getElementById('total').textContent=DATA.length;
+function matClass(m){var s=m.split('/')[0];if(s.indexOf('金')===0)return 'mat q-g';if(s.indexOf('紫')===0)return 'mat q-p';if(s.indexOf('红')===0)return 'mat c-red';if(s.indexOf('绿')===0)return 'mat c-green';if(s.indexOf('黄')===0)return 'mat c-yellow';return 'mat';}
+function catClass(c){return c==='招牌菜'?'cat sig':c==='宴客菜'?'cat ban':c==='秘制菜'?'cat sec':'cat sim';}
+function render(){
+  var key=$q.value.trim().toLowerCase();
+  var rows=DATA.filter(function(d){
+    if(cat!=='all'&&d.c!==cat)return false;
+    if(!key)return true;
+    return (d.t+' '+d.m.join(' ')+' '+d.w+' '+d.n+' '+(d.e||'')).toLowerCase().indexOf(key)>=0;
+  });
+  $meta.textContent=key?('找到 '+rows.length+' 道'):('共 '+rows.length+' 道');
+  if(!rows.length){$list.innerHTML='<div class="empty">没有匹配的菜<br><span style="font-size:12.5px;color:#6b7288">换个关键词，或切到「全部」</span></div>';return;}
+  $list.innerHTML=rows.map(function(d){
+    var mats=d.m.map(function(m){return '<span class="'+matClass(m)+'">'+m+'</span>';}).join('');
+    var eff=d.e?'<span class="eff">'+d.e+'</span>':'';
+    var ap=d.c==='简单菜'?'<span class="approx">（厨具为推断）</span>':'';
+    return '<div class="card"><div class="card-h">'
+      +(d.n?'<span class="idx">'+d.n+'</span>':'')
+      +'<span class="name">'+d.t+'</span>'
+      +'<span class="'+catClass(d.c)+'">'+d.c.replace('菜','')+'</span></div>'
+      +'<div class="mats">'+mats+'</div>'
+      +'<div class="foot"><span class="tool">🍳 <b>'+d.w+'</b> '+ap+'</span>'+eff
+      +'<button class="copy" data-t="'+d.t+'|'+d.m.join(' + ')+'|'+d.w+'">复制</button></div></div>';
+  }).join('');
+}
+$q.addEventListener('input',render);
+$chips.addEventListener('click',function(e){
+  var b=e.target.closest('.chip');if(!b)return;
+  cat=b.dataset.cat;
+  Array.prototype.forEach.call($chips.children,function(c){c.classList.toggle('on',c===b);});
+  render();
+});
+$list.addEventListener('click',function(e){
+  var b=e.target.closest('.copy');if(!b)return;
+  var txt=b.dataset.t;
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){b.textContent='已复制';setTimeout(function(){b.textContent='复制';},1200);});}
+  else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');b.textContent='已复制';setTimeout(function(){b.textContent='复制';},1200);}catch(_){}document.body.removeChild(ta);}
+});
+// 优先从 data.json 读取（GitHub Pages 上由自动任务更新），失败则用内嵌数据
+fetch('data.json', {cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+  if(Array.isArray(j) && j.length){ DATA = j; render(); }
+}).catch(function(){});
+render();
+</script>
+</body>
+</html>
+

@@ -194,14 +194,48 @@ button.copy:active{background:#F7F2EA}
 .author b{color:#8B8499;font-size:11.5px}
 
 /* ===== 切屏 ===== */
-#wipe{position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:0;
-  background:linear-gradient(180deg,#8FCB6E,#5FA84E 40%,#8B5E3C 62%,#6B4226);}
-#wipe.run{animation:wipeRun .62s cubic-bezier(.5,0,.4,1) forwards}
-@keyframes wipeRun{
-  0%{opacity:1;clip-path:inset(0 0 100% 0)}
-  45%{opacity:1;clip-path:inset(0 0 0 0)}
-  55%{opacity:1;clip-path:inset(0 0 0 0)}
-  100%{opacity:1;clip-path:inset(100% 0 0 0)}
+#wipe{position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:0;overflow:hidden}
+#wipe.run{animation:wipeFade .86s linear forwards}
+@keyframes wipeFade{0%{opacity:1}96%{opacity:1}100%{opacity:0}}
+#wipe .wipe-bg{position:absolute;inset:0;clip-path:inset(0 0 100% 0);
+  background:linear-gradient(160deg,#C7EC9E,#8FCB6E 45%,#7A5232)}
+#wipe.farm .wipe-bg{background:linear-gradient(160deg,#D8F0B0,#8FCB6E 42%,#7A5232)}
+#wipe.flower .wipe-bg{background:linear-gradient(160deg,#FFE4F0,#F0B4D8 42%,#C79BE8)}
+#wipe.cook .wipe-bg{background:linear-gradient(160deg,#FFF1CF,#BFE6FF 50%,#FFD6E7)}
+#wipe.run .wipe-bg{animation:wipeSweep .86s cubic-bezier(.55,0,.35,1) forwards}
+@keyframes wipeSweep{
+  0%{clip-path:inset(0 0 100% 0)}
+  40%{clip-path:inset(0 0 0 0)}
+  62%{clip-path:inset(0 0 0 0)}
+  100%{clip-path:inset(100% 0 0 0)}
+}
+.wipe-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;z-index:3;gap:10px}
+.wipe-ico{font-size:56px;opacity:0;filter:drop-shadow(0 8px 16px rgba(0,0,0,.18))}
+#wipe.run .wipe-ico{animation:wipeIco .86s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes wipeIco{
+  0%,12%{opacity:0;transform:scale(.35) rotate(-22deg)}
+  34%{opacity:1;transform:scale(1.15) rotate(0)}
+  44%{opacity:1;transform:scale(1)}
+  72%{opacity:1;transform:scale(1)}
+  100%{opacity:0;transform:scale(1.28)}
+}
+.wipe-label{font-size:14px;font-weight:800;letter-spacing:4px;color:#fff;opacity:0;
+  text-shadow:0 2px 10px rgba(0,0,0,.22)}
+#wipe.run .wipe-label{animation:wipeLabel .86s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes wipeLabel{
+  0%,20%{opacity:0;transform:translateY(10px)}
+  40%{opacity:.95;transform:translateY(0)}
+  72%{opacity:.95}
+  100%{opacity:0}
+}
+.wipe-parts{position:absolute;inset:0;overflow:hidden;z-index:2}
+.wipe-parts span{position:absolute;opacity:0;animation:wipePart .9s ease-out forwards}
+@keyframes wipePart{
+  0%{opacity:0;transform:translateY(24px) scale(.5) rotate(0)}
+  25%{opacity:.95}
+  100%{opacity:0;transform:translateY(-90px) scale(1.15) rotate(24deg)}
+}
 }
 .viewbtn{position:fixed;left:18px;bottom:20px;z-index:60;border:none;cursor:pointer;
   padding:12px 18px;border-radius:999px;font-weight:800;font-size:13.5px;color:#fff;
@@ -528,7 +562,14 @@ body.farm-mode .bgstars span{opacity:.22}
     <p>扫码找我，有想要的功能直接说</p>
   </div>
 </div>
-<div id="wipe"></div>
+<div id="wipe">
+  <div class="wipe-bg"></div>
+  <div class="wipe-parts" id="wipeParts"></div>
+  <div class="wipe-mid">
+    <div class="wipe-ico" id="wipeIco">🌱</div>
+    <div class="wipe-label" id="wipeLabel">种田手册</div>
+  </div>
+</div>
 <div class="wrap farm" id="viewFarm" style="display:none">
   <header>
     <h1>星布谷地 · 种田手册<span class="en">FARMING HANDBOOK</span></h1>
@@ -704,7 +745,7 @@ body.farm-mode .bgstars span{opacity:.22}
 
   <div class="wood">
     <h3>🧬 杂交怎么做，八步</h3>
-    <div class="step2"><i>1</i><span>两株亲本<b>必须是同一个花系</b>（Lily 配 Lily，不能 Lily 配 Daisy）。</span></div>
+    <div class="step2"><i>1</i><span>两株亲本<b>必须是同一个花系</b>（百合配百合，不能百合配雏菊）。</span></div>
     <div class="step2"><i>2</i><span>按配方用<b>两种不同颜色</b>（杂交），或者<b>两株同色</b>（自交）。</span></div>
     <div class="step2"><i>3</i><span>两株必须<b>相邻</b>——周围 8 格都算，<b>斜角也算</b>。</span></div>
     <div class="step2"><i>4</i><span>亲本旁边<b>留一格空地</b>，新花从那长出来。</span></div>
@@ -753,7 +794,7 @@ body.farm-mode .bgstars span{opacity:.22}
   <div class="wood">
     <h3>❓ 常见问题</h3>
     <div class="tipbox" style="margin-top:8px"><b>为什么一直不出新花？</b><br>检查三件事：亲本同花系吗、相邻吗（含斜角）、浇过水吗。三样都满足了就是概率问题，等。</div>
-    <div class="tipbox" style="margin-top:8px"><b>能跨花系配吗？</b><br>不能。Lily 只能配 Lily，跨系不会出东西。</div>
+    <div class="tipbox" style="margin-top:8px"><b>能跨花系配吗？</b><br>不能。百合只能配百合，跨系不会出东西。</div>
     <div class="tipbox" style="margin-top:8px"><b>一天最多几株？</b><br>10 株。到上限后当天不再出新花，浇水也没用。</div>
     <div class="tipbox" style="margin-top:8px"><b>花有什么用？</b><br>送邻居、染发沙龙、做手工；稀有和星辉花也能当贵重礼物。</div>
   </div>
@@ -1062,11 +1103,33 @@ $("mask").addEventListener("click",function(){ $("drawer").classList.remove("on"
 
 // ===== 切屏：做菜 <-> 种田 =====
 var curView="cook";
+var WIPE_THEME={
+  farm:{cls:"farm", icon:"🌱", label:"种田手册", parts:["🌿","🍃","🌾","✨"]},
+  flower:{cls:"flower", icon:"🌸", label:"种花手册", parts:["🌸","🌷","💮","✨"]},
+  cook:{cls:"cook", icon:"🍳", label:"菜谱图鉴", parts:["✦","✧","★","🍃"]}
+};
+function playWipe(next){
+  var w=$("wipe"), t=WIPE_THEME[next]||WIPE_THEME.cook;
+  w.className="";
+  void w.offsetWidth;
+  w.classList.add("run", t.cls);
+  $("wipeIco").textContent=t.icon;
+  $("wipeLabel").textContent=t.label;
+  var box=$("wipeParts");
+  box.innerHTML="";
+  for(var i=0;i<11;i++){
+    var sp=document.createElement("span");
+    sp.textContent=t.parts[i%t.parts.length];
+    sp.style.left=(5+Math.random()*90).toFixed(1)+"%";
+    sp.style.top=(58+Math.random()*34).toFixed(1)+"%";
+    sp.style.fontSize=(11+Math.random()*11).toFixed(0)+"px";
+    sp.style.animationDelay=(Math.random()*0.22).toFixed(2)+"s";
+    sp.style.animationDuration=(0.65+Math.random()*0.4).toFixed(2)+"s";
+    box.appendChild(sp);
+  }
+}
 function goView(next){
-  var wipe=$("wipe");
-  wipe.classList.remove("run");
-  void wipe.offsetWidth;
-  wipe.classList.add("run");
+  playWipe(next);
   setTimeout(function(){
     curView=next;
     $("viewCook").style.display=next==="cook"?"block":"none";
@@ -1081,8 +1144,7 @@ function goView(next){
     el.classList.remove("enter");
     void el.offsetWidth;
     el.classList.add("enter");
-  },270);
-  setTimeout(function(){ wipe.classList.remove("run"); },700);
+  },340);
 }
 $("viewBtn").addEventListener("click",function(){ goView(curView==="cook"?"farm":"cook"); });
 var nts=document.querySelectorAll(".nettabs");

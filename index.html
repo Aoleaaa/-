@@ -168,6 +168,11 @@ button.copy:active{background:#F7F2EA}
 .mk-n{flex:1;font-weight:700;color:#4A4458}
 .mk-c{color:#8B8499;font-size:11.5px;white-space:nowrap}
 .mk-c b{color:#D2922F;font-size:13.5px}
+.best{background:linear-gradient(135deg,#FFF6DC,#FFEFC2);border:1.5px solid #F2DFA8;border-radius:13px;
+  padding:10px 13px;font-size:12.5px;color:#7A5C1E;margin-bottom:10px;line-height:1.7}
+.best b{color:#B8791A;font-size:14px}
+.mkg{margin:10px 0 6px;padding-left:2px}
+.mkg-h{font-size:12px;font-weight:800;color:#8B8499;letter-spacing:.5px}
 .cart{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px;min-height:6px}
 .cname{font-size:12.5px;padding:5px 10px;border-radius:11px;background:#EAF7F0;color:#4E9B7A;
   font-weight:700;cursor:pointer;border:1.5px solid #CFEADC}
@@ -996,8 +1001,7 @@ function dishCost(d){
 function renderMake(){
   var set={};
   cart.forEach(function(c){ set[c.n]=c.q; });
-  var names=Object.keys(set);
-  if(!names.length){
+  if(!Object.keys(set).length){
     $("makeTitle").textContent="✅ 这套材料还做不了菜";
     $("makeList").innerHTML='<p class="desc" style="margin:6px 0 0">先点上面的食材，凑齐一道菜的材料就会出现。</p>';
     return;
@@ -1005,20 +1009,30 @@ function renderMake(){
   var list=DATA.filter(function(d){
     for(var i=0;i<d.m.length;i++){ if(!set[d.m[i].split("/")[0]]) return false; }
     return true;
-  }).map(function(d){ return {t:d.t, cost:dishCost(d)}; })
+  }).map(function(d){ return {t:d.t, w:d.w, cost:dishCost(d)}; })
     .sort(function(a,b){ return b.cost-a.cost; });
   if(!list.length){
     $("makeTitle").textContent="✅ 这套材料还做不了菜";
     $("makeList").innerHTML='<p class="desc" style="margin:6px 0 0">还差材料，再点几样试试。</p>';
     return;
   }
-  var show=list.slice(0,40);
-  $("makeTitle").textContent="✅ 能做 "+list.length+" 道菜"+(list.length>40?"（显示前 40 道）":"");
-  $("makeList").innerHTML=show.map(function(d){
-    var c1=Math.round(d.cost), c4=Math.round(d.cost*1.2);
-    return '<div class="mk"><span class="mk-n">'+d.t+'</span>'
-      +'<span class="mk-c">'+c1+' → <b>'+c4+'</b> 碎钱</span></div>';
-  }).join("");
+  var ICO={"煮锅":"🍳","烤箱":"🔥","榨汁机":"🥤"};
+  var best=list[0];
+  var bp=Math.round(best.cost*1.2);
+  var html='<div class="best">💡 最赚钱：<b>'+best.t+'</b> · 完美 <b>'+bp+'</b> 碎钱（净赚 '+(bp-Math.round(best.cost))+'）</div>';
+  var groups={};
+  list.forEach(function(d){ if(!groups[d.w]) groups[d.w]=[]; groups[d.w].push(d); });
+  ["煮锅","烤箱","榨汁机"].forEach(function(w){
+    var g=groups[w];
+    if(!g||!g.length) return;
+    html+='<div class="mkg"><span class="mkg-h">'+(ICO[w]||"")+' '+w+' · '+g.length+' 道</span></div>';
+    html+=g.slice(0,20).map(function(d){
+      return '<div class="mk"><span class="mk-n">'+d.t+'</span>'
+        +'<span class="mk-c">'+Math.round(d.cost)+' → <b>'+Math.round(d.cost*1.2)+'</b> 碎钱</span></div>';
+    }).join("");
+  });
+  $("makeTitle").textContent="✅ 能做 "+list.length+" 道菜";
+  $("makeList").innerHTML=html;
 }
 buildGrid();
 $("ingGrid").addEventListener("click",function(e){

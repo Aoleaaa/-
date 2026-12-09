@@ -221,6 +221,7 @@ button.copy:active{background:#F7F2EA}
 #wipe.farm .wipe-bg{background:linear-gradient(160deg,#D8F0B0,#8FCB6E 42%,#7A5232)}
 #wipe.flower .wipe-bg{background:linear-gradient(160deg,#FFE4F0,#F0B4D8 42%,#C79BE8)}
 #wipe.cook .wipe-bg{background:linear-gradient(160deg,#FFF1CF,#BFE6FF 50%,#FFD6E7)}
+#wipe.mystic .wipe-bg{background:linear-gradient(160deg,#4A2E78,#2A1A4A 45%,#0D0818)}
 #wipe.run .wipe-bg{animation:wipeSweep .86s cubic-bezier(.55,0,.35,1) forwards}
 @keyframes wipeSweep{
   0%{clip-path:inset(0 0 100% 0)}
@@ -259,6 +260,7 @@ button.copy:active{background:#F7F2EA}
 /* 第二层光幕（错开节奏，制造层次） */
 #wipe .wipe-bg2{position:absolute;inset:0;clip-path:inset(0 0 100% 0);opacity:.55;
   background:linear-gradient(160deg,#FFFFFF,#EAFFF6 55%,#FFE6F2);mix-blend-mode:screen}
+#wipe.mystic .wipe-bg2{opacity:.4;background:linear-gradient(160deg,#C7A6FF,#8E6BE8 55%,#5B3FA0)}
 #wipe.run .wipe-bg2{animation:wipeSweep2 .92s cubic-bezier(.5,0,.4,1) forwards}
 @keyframes wipeSweep2{
   0%{clip-path:inset(0 0 100% 0)}
@@ -270,6 +272,7 @@ button.copy:active{background:#F7F2EA}
 /* 盖满瞬间的白闪 */
 #wipe .wipe-flash{position:absolute;inset:0;opacity:0;z-index:2;
   background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.95),rgba(255,255,255,0) 65%)}
+#wipe.mystic .wipe-flash{background:radial-gradient(circle at 50% 50%,rgba(214,180,255,.95),rgba(150,110,230,0) 68%)}
 #wipe.run .wipe-flash{animation:wipeFlash .86s ease-out forwards}
 @keyframes wipeFlash{
   0%,30%{opacity:0}

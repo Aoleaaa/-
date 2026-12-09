@@ -557,7 +557,7 @@ body.farm-mode .bgstars span{opacity:.22}
   <div class="footnote">数据整理自公开攻略 · 公测版本 2026.12<br>点卡片右上角 ☆ 可以把常做的菜收起来 🌙</div>
 
   <div class="visitstat">
-    👀 累计 <b id="busuanzi_value_site_pv">—</b> 次浏览 · <b id="busuanzi_value_site_uv">—</b> 位访客
+    👀 累计 <b id="visitPV">—</b> 次浏览 · <b id="visitUV">—</b> 位访客
   </div>
 
   <div class="author">
@@ -1242,6 +1242,30 @@ for(var qk=0;qk<qis.length;qk++){ qis[qk].src=QR_DATA; }
 
 syncTotal();
 
+// 访问统计
+(function(){
+  var pvEl=document.getElementById("visitPV"), uvEl=document.getElementById("visitUV");
+  if(!pvEl||!uvEl) return;
+  var API="https://abacus.jasoncameron.dev/";
+  var NS="aoleaaa-xbgd";
+  function setNum(el,v){ if(el&&v!==undefined&&v!==null) el.textContent=v; }
+  function get(path){
+    return fetch(API+path,{cache:"no-store"}).then(function(r){ return r.json(); });
+  }
+  get("hit/"+NS+"/pageviews").then(function(d){ setNum(pvEl,d.value); }).catch(function(){});
+  var seen=false;
+  try{ seen=!!localStorage.getItem("xbgd_uv"); }catch(e){}
+  if(seen){
+    get("get/"+NS+"/visitors").then(function(d){ setNum(uvEl,d.value); }).catch(function(){});
+  }else{
+    get("hit/"+NS+"/visitors").then(function(d){
+      setNum(uvEl,d.value);
+      try{ localStorage.setItem("xbgd_uv","1"); }catch(e){}
+    }).catch(function(){});
+  }
+})();
+
+
 // ===== 开屏 =====
 (function(){
   var sp=document.getElementById("splash");
@@ -1270,6 +1294,5 @@ syncTotal();
 
 render();
 </script>
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </body>
 </html>

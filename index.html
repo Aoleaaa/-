@@ -156,6 +156,11 @@ button.copy:active{background:#F7F2EA}
 .gbtn:hover{background:#F6FBF8;border-color:#CFEADC}
 .gbtn:active{transform:scale(.96)}
 .gbtn small{color:#B6AFC0;font-weight:600;margin-left:4px}
+.dchip{font-size:12.5px;padding:7px 10px;border-radius:11px;border:2px solid #EFE6DA;background:#fff;
+  color:#6A637A;font-weight:700;cursor:pointer;margin:0 6px 6px 0;transition:.12s}
+.dchip:hover{background:#FFF7F9;border-color:#FFD9E4}
+.dchip:active{transform:scale(.96)}
+.dchip b{color:#C97B2E;font-weight:700;margin-left:4px;font-size:11px}
 .cart{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px;min-height:6px}
 .cname{font-size:12.5px;padding:5px 10px;border-radius:11px;background:#EAF7F0;color:#4E9B7A;
   font-weight:700;cursor:pointer;border:1.5px solid #CFEADC}
@@ -432,9 +437,17 @@ body.farm-mode .bgstars span{opacity:.22}
     <h3>💰 这道菜能卖多少碎钱？</h3>
     <p class="desc">售价 = <b>食材原价之和 × 熟练度倍率</b>。菜价每天在菜市浮动，下面带的是<b>参考价</b>，选中后可以直接改。</p>
 
+    <div class="chips" id="calcTool" style="padding:2px 0 6px">
+      <button class="chip small on" data-tool2="all">🧰 全部厨具</button>
+      <button class="chip small" data-tool2="煮锅">🍳 煮锅</button>
+      <button class="chip small" data-tool2="烤箱">🔥 烤箱</button>
+      <button class="chip small" data-tool2="榨汁机">🥤 榨汁机</button>
+    </div>
+
     <div class="tabs">
       <button class="tab on" data-mode="search">🔍 打字输入</button>
       <button class="tab" data-mode="grid">🧺 点选食材</button>
+      <button class="tab" data-mode="dish">🍳 按菜谱</button>
     </div>
 
     <div class="pane on" id="paneSearch">
@@ -483,11 +496,16 @@ body.farm-mode .bgstars span{opacity:.22}
       <div style="text-align:right"><button class="clr" id="clrCart">清空已选</button></div>
     </div>
 
+    <div class="pane" id="paneDish">
+      <div class="grid" id="dishList" style="max-height:200px"></div>
+      <p class="desc" style="margin:6px 0 0;font-size:11.5px">点一道菜，自动把它的食材和参考价填到上面的四个框里。</p>
+    </div>
+
     <div class="totalrow">
       <span style="font-size:13px;color:#8B8499">食材总价</span>
       <input id="cost" type="number" min="0" step="1" value="0" inputmode="numeric">
       <span style="font-size:13px;color:#8B8499">碎钱</span>
-      <span class="hint">改这里会覆盖<br>自动小计</span>
+      <span class="hint" id="toolLabel">全部厨具</span>
     </div>
 
     <div class="calc-out">
@@ -952,6 +970,16 @@ var ING_BASE=[
 var FISH=[["红衫鱼",21,"鱼"],["金翅雀鲷",21,"鱼"],["银鲳",21,"鱼"],["沙丁鱼",19,"鱼"],["鲢鱼",18,"鱼"],["遮目鱼",21,"鱼"],["黄脚立",19,"鱼"],["蓝唐王鱼",57,"鱼"],["宅泥鱼",49,"鱼"],["黑带软棘鱼",40,"鱼"],["主刺盖鱼",48,"鱼"],["大黄鱼",49,"鱼"],["烛光鱼",57,"鱼"],["黄身海猪鱼",49,"鱼"],["箱鲀",49,"鱼"],["小丑鱼",47,"鱼"],["双带狐狸鱼",52,"鱼"],["鳕鱼",43,"鱼"],["赤缸",40,"鱼"],["云纹蛇鳝",34,"鱼"],["东星斑",36,"鱼"],["青衣鱼",256,"鱼"],["花尾燕虹",230,"鱼"],["月亮鱼",246,"鱼"],["美丽月蝶鱼",246,"鱼"],["皇帝星斑",211,"鱼"],["翻车鲀",182,"鱼"],["草鱼",18,"鱼"],["食蚊鱼",19,"鱼"],["罗非鱼",18,"鱼"],["香鱼",21,"鱼"],["马口鱼",21,"鱼"],["鲫鱼",18,"鱼"],["斑腰单孔鲀",48,"鱼"],["金鲀",48,"鱼"],["太阳鱼",47,"鱼"],["阴影鲀鲈",51,"鱼"],["彩石鳑鲏",47,"鱼"],["红纹鳜",49,"鱼"],["花鳅",43,"鱼"],["大马哈鱼",33,"鱼"],["池沼公鱼",42,"鱼"],["翡翠斑马鱼",56,"鱼"],["红鲑",169,"鱼"],["红纹刺鳅",45,"鱼"],["青鳉",49,"鱼"],["蓝刀鱼",21,"鱼"],["暗纹东方鲀",16,"鱼"],["虹鳟",49,"鱼"],["红钻吸鳅",47,"鱼"],["鹿斑浅黄锦鲤",44,"鱼"],["彩虹鳢",40,"鱼"],["金鳟",234,"鱼"],["鳄雀鳝",198,"鱼"],["蛇仔鱼",21,"鱼"],["樱鳟",37,"鱼"],["红月雷龙",234,"鱼"],["亚东鲑",221,"鱼"],["鳀鱼",21,"鱼"],["革鲹",49,"鱼"],["红点石斑鱼",47,"鱼"],["小鳞犬牙鱼",34,"鱼"],["黄金鲽鱼",203,"鱼"],["海草龙鱼",239,"鱼"],["水虎鱼",21,"鱼"],["红绿灯鱼",48,"鱼"],["闪光银板",36,"鱼"],["巨骨舌鱼",168,"鱼"],["地图鱼",52,"鱼"],["暗雷龙",234,"鱼"],["蓝带荷包鱼",21,"鱼"],["松毬鱼",39,"鱼"],["花鲐",58,"鱼"],["虎河鲀",33,"鱼"],["红薄荷神仙鱼",247,"鱼"],["彩虹仙女龙鱼",206,"鱼"],["青鱼",21,"鱼"],["糖果斑点鳅",51,"鱼"],["一眉道人鱼",56,"鱼"],["玫瑰鲈",48,"鱼"],["白云金丝鱼",40,"鱼"],["鳢鱼",197,"鱼"],["哲罗鲑",286,"鱼"],["彩虹鲷",21,"鱼"],["青竹鱼",53,"鱼"],["费氏舌鳎",190,"鱼"],["彩虹雷龙",208,"鱼"],["三色锦鲤",45,"鱼"],["黄金鲗",51,"鱼"],["小盾鳢",217,"鱼"],["淡黑镊丽鱼",21,"鱼"],["黑珍珠鳉",43,"鱼"],["七彩水晶旗",49,"鱼"],["暴君银板",238,"鱼"],["电光毒药灯",209,"鱼"],["草绳恐龙鱼",225,"鱼"],["帝王三间鱼",48,"鱼"],["蓝翼蓝珍珠",183,"鱼"],["小黄鱼",21,"鱼"],["多宝鱼",18,"鱼"],["弓纹刺盖鱼",22,"鱼"],["大牙斑鲆",18,"鱼"],["青点鹦嘴鱼",48,"鱼"],["横带唇鱼",52,"鱼"],["甲尻鱼",48,"鱼"],["蓝刺尾鱼",57,"鱼"],["四线拉隆鱼",49,"鱼"],["角鲃",43,"鱼"],["豹纹虹",159,"鱼"],["黄鳍金枪鱼",234,"鱼"],["虹彩鹦嘴鱼",218,"鱼"],["鞭尾虹",234,"鱼"],["蓝鳍金枪鱼",240,"鱼"],["香拟花鲳",234,"鱼"],["大头虾鳗",185,"鱼"],["角扳机鲀",21,"鱼"],["老虎斑",26,"鱼"],["帝王鲑",49,"鱼"],["真多棘鳞鲀",51,"鱼"],["半光密光鳃鱼",48,"鱼"],["狮鲆",47,"鱼"],["豹鲷",53,"鱼"],["蓝斑条尾虹",49,"鱼"],["黑斑条尾虹",247,"鱼"],["孔雀鲆",216,"鱼"],["黑鲔",286,"鱼"],["金黄突额隆头鱼",250,"鱼"],["银鱼",21,"鱼"],["淡红墨头鱼",26,"鱼"],["薄荷炫彩灯鱼",58,"鱼"],["伯氏妊丽鱼",48,"鱼"],["雪丽旗鳉",45,"鱼"],["带纹狗鱼",55,"鱼"],["写鲤",48,"鱼"],["黑鱼",52,"鱼"],["银龙鱼",198,"鱼"],["多鳞沙粒虹",225,"鱼"],["白斑狗鱼",226,"鱼"],["黑斑狗鱼",248,"鱼"]];
 var ING=ING_BASE.concat(FISH);
 var gridCat="all";
+var calcTool="all";
+function toolSet(){
+  if(calcTool==="all") return null;
+  var set={};
+  for(var i=0;i<DATA.length;i++){
+    if(DATA[i].w!==calcTool) continue;
+    for(var j=0;j<DATA[i].m.length;j++){ set[DATA[i].m[j].split("/")[0]]=1; }
+  }
+  return set;
+}
 var mode="search", cart=[], manual=null;
 function $(id){return document.getElementById(id);}
 
@@ -959,7 +987,9 @@ function matchIng(q){
   q=(q||"").trim();
   if(!q) return [];
   var exact=[],part=[];
+  var ts=toolSet();
   ING.forEach(function(it){
+    if(ts && !ts[it[0]]) return;
     if(it[0]===q) exact.push(it);
     else if(it[0].indexOf(q)>=0||q.indexOf(it[0])>=0) part.push(it);
   });
@@ -987,7 +1017,8 @@ function bindSlot(i){
 bindSlot(1);bindSlot(2);bindSlot(3);bindSlot(4);
 
 function buildGrid(){
-  var list=ING.filter(function(it){return gridCat==="all"||it[2]===gridCat;});
+  var ts=toolSet();
+  var list=ING.filter(function(it){return (gridCat==="all"||it[2]===gridCat) && (!ts||ts[it[0]]);});
   $("ingGrid").innerHTML=list.map(function(it){
     return '<button class="gbtn" data-n="'+it[0]+'" data-p="'+it[1]+'">'+it[0]+'<small>'+it[1]+'</small></button>';
   }).join("");
@@ -1033,6 +1064,54 @@ $("cart").addEventListener("click",function(e){
   cart.splice(+c.dataset.i,1);renderCart();
 });
 $("clrCart").addEventListener("click",function(){cart=[];renderCart();});
+
+// 按菜谱填食材
+function buildDishList(){
+  var list=DATA.filter(function(d){return calcTool==="all"||d.w===calcTool;});
+  $("dishList").innerHTML=list.map(function(d){
+    return '<button class="dchip" data-d="'+esc(d.t)+'">'+esc(d.t)+'<b>'+d.m.length+'</b></button>';
+  }).join("");
+}
+function findIng(name){
+  for(var i=0;i<ING.length;i++){ if(ING[i][0]===name) return ING[i]; }
+  return null;
+}
+function fillFromDish(name){
+  var d=null;
+  for(var i=0;i<DATA.length;i++){ if(DATA[i].t===name){ d=DATA[i]; break; } }
+  if(!d) return;
+  var ms=d.m.slice(0,4);
+  for(var k=1;k<=4;k++){
+    var inp=$("ing"+k), pr=$("pr"+k);
+    if(k<=ms.length){
+      var base=ms[k-1].split("/")[0];
+      var hit=findIng(base);
+      inp.value=base;
+      pr.value=hit?hit[1]:10;
+    } else { inp.value=""; pr.value=0; }
+  }
+  mode="search";
+  var tabs=document.querySelectorAll(".tabs .tab");
+  for(var t=0;t<tabs.length;t++){ tabs[t].classList.toggle("on",tabs[t].dataset.mode==="search"); }
+  $("paneSearch").classList.add("on");
+  $("paneGrid").classList.remove("on");
+  $("paneDish").classList.remove("on");
+  manual=null; syncTotal();
+}
+buildDishList();
+$("dishList").addEventListener("click",function(e){
+  var b=e.target.closest(".dchip"); if(!b)return;
+  fillFromDish(b.dataset.d);
+});
+$("calcTool").addEventListener("click",function(e){
+  var b=e.target.closest(".chip"); if(!b)return;
+  calcTool=b.dataset.tool2;
+  Array.prototype.forEach.call(this.children,function(c){c.classList.toggle("on",c===b);});
+  $("toolLabel").textContent=(calcTool==="all")?"全部厨具":("当前："+calcTool);
+  buildGrid();
+  buildDishList();
+  render();
+});
 $("cost").addEventListener("input",function(){manual=parseFloat($("cost").value)||0;calc();});
 document.querySelector(".tabs").addEventListener("click",function(e){
   var b=e.target.closest(".tab");if(!b)return;
@@ -1040,6 +1119,7 @@ document.querySelector(".tabs").addEventListener("click",function(e){
   Array.prototype.forEach.call(this.children,function(t){t.classList.toggle("on",t===b);});
   $("paneSearch").classList.toggle("on",mode==="search");
   $("paneGrid").classList.toggle("on",mode==="grid");
+  $("paneDish").classList.toggle("on",mode==="dish");
   manual=null;syncTotal();
 });
 

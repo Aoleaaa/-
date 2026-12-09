@@ -998,30 +998,83 @@ function dishCost(d){
   }
   return sum;
 }
+function catOf(n){
+  if(n==="蛋"||n==="肉"||n==="奶"||n==="牛奶"||n==="鲜花"||n==="蘑菇"||n==="木材"||n==="树胶") return n;
+  var it=findIng(n);
+  return it?it[2]:"其他";
+}
+function needCat(s){
+  if(/水果/.test(s)) return "水果";
+  if(/蔬菜|素菜/.test(s)) return "蔬菜";
+  if(/荤菜/.test(s)) return "肉";
+  if(/海鲜|龙虾|虾|蟹|贝|海胆/.test(s)) return "海鲜";
+  if(/鱼/.test(s)) return "鱼";
+  if(/谷物|稻米|水稻|小麦|玉米/.test(s)) return "谷物";
+  if(/奶/.test(s)) return "奶";
+  if(/蛋/.test(s)) return "蛋";
+  if(/蘑菇|菌/.test(s)) return "蘑菇";
+  if(/鲜花|花/.test(s)) return "鲜花";
+  return null;
+}
+function partsOf(m){
+  return m.split("/").map(function(x){
+    return x.replace(/^(紫|金|蓝|红|黄|绿)/,"").replace(/类$/,"").trim();
+  });
+}
+function satisfied(m, set, cats){
+  var ps=partsOf(m);
+  for(var i=0;i<ps.length;i++){ if(set[ps[i]]) return true; }
+  for(var i=0;i<ps.length;i++){
+    var c=needCat(ps[i]);
+    if(c&&cats[c]) return true;
+  }
+  return false;
+}
+function cartCats(set){
+  var cats={};
+  for(var n in set){ cats[catOf(n)]=1; }
+  return cats;
+}
 function renderMake(){
   var set={};
   cart.forEach(function(c){ set[c.n]=c.q; });
-  if(!Object.keys(set).length){
+  var names=Object.keys(set);
+  if(!names.length){
     $("makeTitle").textContent="✅ 这套材料还做不了菜";
     $("makeList").innerHTML='<p class="desc" style="margin:6px 0 0">先点上面的食材，凑齐一道菜的材料就会出现。</p>';
     return;
   }
-  var list=DATA.filter(function(d){
-    for(var i=0;i<d.m.length;i++){ if(!set[d.m[i].split("/")[0]]) return false; }
-    return true;
-  }).map(function(d){ return {t:d.t, w:d.w, cost:dishCost(d)}; })
-    .sort(function(a,b){ return b.cost-a.cost; });
-  if(!list.length){
-    $("makeTitle").textContent="✅ 这套材料还做不了菜";
-    $("makeList").innerHTML='<p class="desc" style="margin:6px 0 0">还差材料，再点几样试试。</p>';
+  var cats=cartCats(set);
+  var full=[], near=[];
+  for(var i=0;i<DATA.length;i++){
+    var d=DATA[i], miss=[];
+    for(var j=0;j<d.m.length;j++){
+      if(!satisfied(d.m[j], set, cats)) miss.push(d.m[j]);
+    }
+    var cost=dishCost(d);
+    if(!miss.length) full.push({t:d.t, w:d.w, cost:cost});
+    else if(miss.length<=2) near.push({t:d.t, w:d.w, cost:cost, miss:miss});
+  }
+  full.sort(function(a,b){ return b.cost-a.cost; });
+
+  if(!full.length){
+    near.sort(function(a,b){ return a.miss.length-b.miss.length || b.cost-a.cost; });
+    var tip=near.slice(0,5).map(function(d){
+      return '<div class="mk"><span class="mk-n">'+d.t+'</span>'
+        +'<span class="mk-c">还差 '+d.miss.join("、")+'</span></div>';
+    }).join("");
+    $("makeTitle").textContent="✅ 这套材料还做不了整道菜";
+    $("makeList").innerHTML=(tip?('<div class="mkg"><span class="mkg-h">差一两样就能做</span></div>'+tip)
+      :'<p class="desc" style="margin:6px 0 0">材料对不上任何菜谱，再加几样试试。</p>');
     return;
   }
+
   var ICO={"煮锅":"🍳","烤箱":"🔥","榨汁机":"🥤"};
-  var best=list[0];
+  var best=full[0];
   var bp=Math.round(best.cost*1.2);
   var html='<div class="best">💡 最赚钱：<b>'+best.t+'</b> · 完美 <b>'+bp+'</b> 碎钱（净赚 '+(bp-Math.round(best.cost))+'）</div>';
   var groups={};
-  list.forEach(function(d){ if(!groups[d.w]) groups[d.w]=[]; groups[d.w].push(d); });
+  full.forEach(function(d){ if(!groups[d.w]) groups[d.w]=[]; groups[d.w].push(d); });
   ["煮锅","烤箱","榨汁机"].forEach(function(w){
     var g=groups[w];
     if(!g||!g.length) return;
@@ -1031,7 +1084,7 @@ function renderMake(){
         +'<span class="mk-c">'+Math.round(d.cost)+' → <b>'+Math.round(d.cost*1.2)+'</b> 碎钱</span></div>';
     }).join("");
   });
-  $("makeTitle").textContent="✅ 能做 "+list.length+" 道菜";
+  $("makeTitle").textContent="✅ 能做 "+full.length+" 道菜";
   $("makeList").innerHTML=html;
 }
 buildGrid();

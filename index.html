@@ -54,25 +54,52 @@ input::placeholder{color:#B6AFC0}
 .meta b{color:#6B9E8B}
 .sortbtn{background:#fff;border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-size:12px;color:var(--sub);cursor:pointer;font-weight:600}
 
-.card{background:var(--card);border-radius:22px;padding:15px 16px;margin-bottom:12px;
-  box-shadow:0 4px 16px rgba(200,190,180,.18);border:2px solid #fff;position:relative}
-.card:before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:5px;border-radius:5px;background:var(--accent,#B8E6D0)}
+.card{background:var(--card);border-radius:22px;padding:16px 17px 14px;margin-bottom:13px;
+  box-shadow:0 4px 16px rgba(200,190,180,.18);border:2px solid #fff;position:relative;
+  transition:transform .18s ease,box-shadow .18s ease;
+  animation:cardIn .42s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i,0) * 18ms)}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.card:hover{transform:translateY(-2px);box-shadow:0 9px 24px rgba(190,180,170,.26)}
+.card:before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:5px;border-radius:5px;background:var(--accent,#B8E6D0)}
+.card.is-fav{border-color:#FFE2A8;box-shadow:0 4px 18px rgba(240,205,120,.35)}
+.card.is-fav:before{background:linear-gradient(#FFD37A,#FFB86B)}
+
 .card-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-left:8px}
-.name{font-size:17px;font-weight:800;letter-spacing:.3px}
-.cat{font-size:11px;padding:2px 9px;border-radius:8px;color:#fff;font-weight:700;background:var(--catbg,#9FE3C4)}
-.fav{margin-left:auto;background:none;border:none;font-size:17px;cursor:pointer;opacity:.35;padding:0 2px}
+.name{font-size:17.5px;font-weight:800;letter-spacing:.3px}
+.qbadge{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:7px;letter-spacing:.5px}
+.qbadge.q0{background:#F1EFEA;color:#9A9384}
+.qbadge.q1{background:#F1E9FF;color:#7B5BC0}
+.qbadge.q2{background:linear-gradient(135deg,#FFE9A8,#FFD36E);color:#8A6A1B}
+.fav{margin-left:auto;background:none;border:none;font-size:18px;cursor:pointer;opacity:.32;padding:0 2px;transition:.15s}
+.fav:hover{transform:scale(1.15)}
 .fav.on{opacity:1}
-.mats{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0 4px;padding-left:8px}
+
+.card-sub{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-left:8px;margin-top:9px}
+.cat{font-size:11px;padding:2px 9px;border-radius:8px;color:#fff;font-weight:700;background:var(--catbg,#9FE3C4)}
+.mtool{font-size:11.5px;padding:2px 9px;border-radius:8px;background:#F4F8FF;color:#5B7FA8;font-weight:700}
+.hpbox{display:flex;align-items:center;gap:6px;margin-left:auto}
+.hpbar{width:62px;height:6px;border-radius:99px;background:#F3EEE7;overflow:hidden}
+.hpbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#FFB3C6,#FF8FAE)}
+.hpbar.hi i{background:linear-gradient(90deg,#FFC46B,#FF9A5A)}
+.hpnum{font-size:12px;font-weight:800;color:#D16A85}
+.hpnum.hi{color:#D2822F}
+
+.mats{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0 6px;padding-left:8px}
 .mat{font-size:13px;padding:5px 11px;border-radius:11px;background:#F7F2EA;color:#6A637A;border:1.5px solid transparent;font-weight:600}
 .mat.q-p{background:#F1E9FF;color:#7B5BC0;border-color:#DCCBFF}
 .mat.q-g{background:#FFF3D6;color:#B8862B;border-color:#FFE9A8}
 .mat.c-red{color:#D9677E}.mat.c-green{color:#4F9E6B}.mat.c-yellow{color:#C09A2B}
-.foot{display:flex;align-items:center;gap:9px;margin-top:10px;padding-left:8px;font-size:12.5px;color:var(--sub);flex-wrap:wrap}
-.pill{display:inline-flex;align-items:center;gap:4px;background:#F4F8FF;color:#5B7FA8;padding:3px 9px;border-radius:9px;font-weight:600}
-.pill.hp{background:#FFF0F3;color:#D16A85}
-.pill.eff{background:#F2FBF6;color:#4E9B7A}
+
+.tags{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding-left:8px;margin-top:2px}
+.tags .copy{margin-left:auto}
+.tag{font-size:11.5px;padding:3px 9px;border-radius:9px;font-weight:700}
+.tag.easy{background:#EAF7F0;color:#4E9B7A}
+.tag.hi{background:#FFF1E2;color:#C97B2E}
+.tag.eff{background:#F2F6FF;color:#5B7FA8}
+.tag.cnt{background:#F6F3EE;color:#98918A}
+.foot{display:flex;align-items:center;gap:8px;margin-top:11px;padding-left:8px}
 button.copy{background:#fff;border:2px solid var(--line);color:var(--sub);border-radius:11px;
-  padding:6px 12px;font-size:12px;cursor:pointer;font-weight:600;margin-left:auto}
+  padding:6px 13px;font-size:12px;cursor:pointer;font-weight:600;margin-left:auto}
 button.copy:active{background:#F7F2EA}
 .empty{text-align:center;padding:60px 20px;color:var(--sub);line-height:2}
 
@@ -267,6 +294,13 @@ function matClass(m){var s=m.split("/")[0];
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 function effKeys(d){return EFFECTS.filter(function(e){return (d.e||"").indexOf(e[0])>=0;}).map(function(e){return e[0];});}
 
+function qualityOf(d){
+  var q=0;
+  d.m.forEach(function(m){var s=m.split("/")[0];
+    if(s.indexOf("金")===0)q=Math.max(q,2);
+    else if(s.indexOf("紫")===0)q=Math.max(q,1);});
+  return q;
+}
 function render(){
   var key=$q.value.trim().toLowerCase();
   var rows=DATA.filter(function(d){
@@ -280,19 +314,32 @@ function render(){
   if(sortBy==="name")rows=rows.slice().sort(function(a,b){return a.t.localeCompare(b.t,"zh");});
   $meta.innerHTML="<span>找到 <b>"+rows.length+"</b> 道</span>";
   if(!rows.length){$list.innerHTML='<div class="empty">🐣 没有找到这道菜<br><span style="font-size:12.5px">换个关键词，或者点「全部」</span></div>';return;}
-  $list.innerHTML=rows.map(function(d){
+  var MAXHP=190;
+  $list.innerHTML=rows.map(function(d,idx){
+    var q=qualityOf(d);
+    var qName=q===2?"金":q===1?"紫":"普通";
     var mats=d.m.map(function(m){return '<span class="'+matClass(m)+'">'+esc(m)+'</span>';}).join("");
-    var hp=d.s?'<span class="pill hp">❤ '+d.s+'</span>':"";
-    var efs=effKeys(d).map(function(k){return '<span class="pill eff">'+k+'</span>';}).join("");
+    var hpv=d.s||0;
+    var hpPct=Math.max(6,Math.min(100,hpv/MAXHP*100));
+    var hpHi=hpv>=150;
     var ico=d.w==="煮锅"?"🍳":d.w==="烤箱"?"🔥":"🥤";
     var isFav=favs.has(d.t);
-    return '<div class="card" style="--accent:'+(CAT_COLOR[d.c]||"#B8E6D0")+'">'
+    var hasQ=d.m.some(function(m){var s=m.split("/")[0];return s.indexOf("紫")===0||s.indexOf("金")===0;});
+    var tags="";
+    if(!hasQ)tags+='<span class="tag easy">✦ 低门槛</span>';
+    if(hpHi)tags+='<span class="tag hi">🔥 高体力</span>';
+    tags+='<span class="tag cnt">'+d.m.length+' 样材料</span>';
+    tags+=effKeys(d).map(function(k){return '<span class="tag eff">'+k+'</span>';}).join("");
+    return '<div class="card'+(isFav?" is-fav":"")+'" style="--accent:'+(CAT_COLOR[d.c]||"#B8E6D0")+';--i:'+Math.min(idx,14)+'">'
       +'<div class="card-h"><span class="name">'+esc(d.t)+'</span>'
-      +'<button class="fav'+(isFav?" on":"")+'" data-fav="'+esc(d.t)+'">'+(isFav?"⭐":"☆")+'</button>'
-      +'<span class="cat" style="--catbg:'+(CAT_COLOR[d.c]||"#9FE3C4")+'">'+(CAT_ICON[d.c]||"")+" "+esc(d.c)+"</span></div>"
+      +'<span class="qbadge q'+q+'">'+qName+'</span>'
+      +'<button class="fav'+(isFav?" on":"")+'" data-fav="'+esc(d.t)+'">'+(isFav?"⭐":"☆")+'</button></div>'
+      +'<div class="card-sub"><span class="cat" style="--catbg:'+(CAT_COLOR[d.c]||"#9FE3C4")+'">'+(CAT_ICON[d.c]||"")+" "+esc(d.c)+'</span>'
+      +'<span class="mtool">'+ico+" "+esc(d.w)+'</span>'
+      +'<span class="hpbox"><span class="hpbar'+(hpHi?" hi":"")+'"><i style="width:'+hpPct.toFixed(1)+'%"></i></span>'
+      +'<span class="hpnum'+(hpHi?" hi":"")+'">'+hpv+'</span></span></div>'
       +'<div class="mats">'+mats+'</div>'
-      +'<div class="foot"><span class="pill">'+ico+" "+esc(d.w)+"</span>"+hp+efs
-      +'<button class="copy" data-t="'+esc(d.t+"|"+d.m.join(" + ")+"|"+d.w)+'">复制</button></div></div>';
+      +'<div class="tags">'+tags+'<button class="copy" data-t="'+esc(d.t+"|"+d.m.join(" + ")+"|"+d.w)+'">复制配方</button></div></div>';
   }).join("");
 }
 
@@ -321,9 +368,9 @@ document.getElementById("sortBtn").addEventListener("click",function(){
 });
 $list.addEventListener("click",function(e){
   var f=e.target.closest(".fav");
-  if(f){var n=f.dataset.fav;
-    if(favs.has(n)){favs.delete(n);f.classList.remove("on");f.textContent="☆";}
-    else{favs.add(n);f.classList.add("on");f.textContent="⭐";}
+  if(f){var n=f.dataset.fav;var card=f.closest(".card");
+    if(favs.has(n)){favs.delete(n);f.classList.remove("on");f.textContent="☆";if(card)card.classList.remove("is-fav");}
+    else{favs.add(n);f.classList.add("on");f.textContent="⭐";if(card)card.classList.add("is-fav");}
     saveFav();return;}
   var b=e.target.closest(".copy");if(!b)return;
   var txt=b.dataset.t;

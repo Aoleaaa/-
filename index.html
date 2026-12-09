@@ -265,6 +265,52 @@ body.farm-mode .bgstars span{opacity:.22}
   cursor:pointer;transition:.15s}
 .hnav button:active{transform:scale(.97)}
 .hnav button.on{background:#fff;color:#3F6B5C;border-color:#fff;box-shadow:0 3px 12px rgba(110,100,90,.16)}
+.hnav button{font-size:11.5px;padding:9px 2px}
+/* ===== 异色专题 ===== */
+body.mystic-mode{background:#12101c}
+body.mystic-mode .bgstars span{color:#8E7BC8;opacity:.35}
+.mystic{background:transparent;color:#E6E0F5}
+.mystic header{background:linear-gradient(150deg,#2A1B3D,#1B1430 55%,#33204A);
+  box-shadow:0 10px 30px rgba(90,60,140,.35);border:1px solid rgba(180,150,255,.18)}
+.mystic h1{color:#F2EAFF;text-shadow:0 0 18px rgba(170,130,255,.45)}
+.mystic h1 .en{color:rgba(230,220,255,.45)}
+.mystic .sub{color:rgba(226,216,255,.72)}
+.mystic .stat{background:rgba(255,255,255,.07);border:1px solid rgba(180,150,255,.16)}
+.mystic .stat b{color:#D8C6FF;text-shadow:0 0 10px rgba(170,130,255,.5)}
+.mystic .stat span{color:rgba(210,200,240,.6)}
+.mystic .hnav button{background:rgba(255,255,255,.07);border-color:rgba(180,150,255,.2);
+  color:rgba(220,210,250,.7)}
+.mystic .hnav button.on{background:linear-gradient(135deg,#B79CFF,#8E6BE8);color:#fff;
+  border-color:transparent;box-shadow:0 4px 16px rgba(140,100,230,.5)}
+.mys-sec{background:rgba(255,255,255,.045);border:1px solid rgba(170,140,240,.16);
+  border-radius:20px;padding:16px 16px 14px;margin-bottom:13px;
+  box-shadow:0 6px 22px rgba(20,10,40,.35);position:relative;overflow:hidden}
+.mys-sec:before{content:"";position:absolute;top:-40%;right:-20%;width:180px;height:180px;
+  background:radial-gradient(circle,rgba(160,120,255,.22),transparent 70%);pointer-events:none}
+.mys-sec h3{margin:0 0 8px;font-size:15.5px;color:#D9C6FF;letter-spacing:1px;
+  display:flex;align-items:center;gap:8px;text-shadow:0 0 12px rgba(160,120,255,.4)}
+.mys-sec p{margin:6px 0 0;font-size:13px;color:rgba(222,214,245,.78);line-height:1.85}
+.mys-sec b{color:#F0E6FF}
+.mys-sec em{font-style:normal;color:#FFD98A}
+.mys-card{background:rgba(255,255,255,.05);border-left:3px solid var(--mc,#9C7BE8);border-radius:12px;
+  padding:11px 13px;margin-top:9px}
+.mys-card .t{font-size:13.5px;font-weight:800;color:#EDE3FF;display:flex;align-items:center;gap:7px}
+.mys-card .d{font-size:12.5px;color:rgba(216,206,240,.72);line-height:1.8;margin-top:4px}
+.mys-card .d b{color:#FFF0C9}
+.mys-list{margin:8px 0 0;padding-left:18px}
+.mys-list li{font-size:12.8px;color:rgba(220,212,245,.78);line-height:1.9;margin-bottom:2px}
+.mys-list li b{color:#F0E6FF}
+.mys-tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:8px;
+  background:rgba(160,120,255,.18);color:#C9B3FF;margin-right:6px;font-weight:700}
+.mys-quote{border-left:3px solid #7E5FD0;padding:8px 12px;margin-top:10px;
+  background:rgba(120,90,200,.12);border-radius:0 12px 12px 0;font-size:12.5px;
+  color:rgba(210,198,240,.8);line-height:1.85}
+.mys-grid{display:grid;grid-template-columns:repeat(3,54px);grid-auto-rows:54px;gap:5px;justify-content:center;margin-top:10px}
+.mys-grid span{border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:18px;background:rgba(255,255,255,.06);border:1px solid rgba(170,140,240,.22)}
+.mys-grid span.a{border-color:rgba(160,220,255,.35)}
+.mys-grid span.b{border-color:rgba(255,190,120,.35)}
+.mys-grid span.x{border-color:#B79CFF;box-shadow:0 0 14px rgba(160,120,255,.55);background:rgba(160,120,255,.2)}
 .farm .hnav button.on{color:#4E7A34}
 .flower .hnav button.on{color:#A4568B}
 .enter{animation:viewIn .42s cubic-bezier(.2,.8,.3,1) both}
@@ -443,6 +489,7 @@ body.farm-mode .bgstars span{opacity:.22}
     <button class="on" data-go="cook">🍳 做菜</button>
     <button data-go="farm">🌱 种田</button>
     <button data-go="flower">🌸 种花</button>
+    <button data-go="mystic">🔮 异色</button>
   </div>
 
     <div class="stats">
@@ -566,6 +613,138 @@ body.farm-mode .bgstars span{opacity:.22}
     <p>扫码找我，有想要的功能直接说</p>
   </div>
 </div>
+<div class="wrap mystic" id="viewMystic" style="display:none">
+  <header>
+    <h1>星布谷地 · 异色专题<span class="en">THE STRANGE ONES</span></h1>
+    <div class="sub">🔮 会发光的鱼 · 长歪的果子 · 传说里的果王</div>
+    <div class="nav-wrap">
+    <div class="hnav">
+      <button data-go="cook">🍳 做菜</button>
+      <button data-go="farm">🌱 种田</button>
+      <button data-go="flower">🌸 种花</button>
+      <button class="on" data-go="mystic">🔮 异色</button>
+    </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>3</b><span>类变异作物</span></div>
+      <div class="stat"><b>紫+</b><span>发光鱼保底</span></div>
+      <div class="stat"><b>1 天</b><span>果王成形</span></div>
+    </div>
+  </header>
+
+  <div class="mys-sec">
+    <h3>🌒 先分清楚：什么算"异色"</h3>
+    <p>这游戏里"异色"不是一种东西，而是<b>三套并行的变异系统</b>，各自条件完全不同。搞混了会白忙。</p>
+    <div class="mys-card" style="--mc:#8FD0FF">
+      <div class="t">🐟 鱼 · 品质变异</div>
+      <div class="d">同一条鱼有<b>普通 / 稀有（紫）/ 星辉（金）</b>三档。水面上<b>会发光的鱼影</b>就是变异个体，钓上来至少紫色。</div>
+    </div>
+    <div class="mys-card" style="--mc:#B79CFF">
+      <div class="t">🌱 作物 · 形态变异</div>
+      <div class="d">普通 → <b>丰硕</b>（巨大）→ <b>奇异</b>（异形）→ <b>梦幻果王</b>。前两个是紫色，果王是金色。</div>
+    </div>
+    <div class="mys-card" style="--mc:#F0A6CE">
+      <div class="t">🌸 花 · 颜色变异</div>
+      <div class="d">同花系两株杂交出新颜色，一代优良、二代稀有、三代星辉。详细配方在「种花」页。</div>
+    </div>
+  </div>
+
+  <div class="mys-sec">
+    <h3>🎣 发光鱼：怎么钓，在哪钓</h3>
+    <p>钓鱼时盯着水面，<b>鱼影会发光</b>的就是变异个体。这是官方给的"保底"——只要钓上来，<em>至少紫色</em>，运气好直接金色。</p>
+    <ul class="mys-list">
+      <li><b>河里、海里都有</b>，不是某个点专属，多钓就会遇到。</li>
+      <li>金色品质的发光鱼<b>挣扎更凶</b>，收线太急会<em>断线跑鱼</em>。</li>
+      <li>判断咬钩：浮标下沉那一刻再拉，早拉会扑空。</li>
+      <li>鱼强烈挣扎时<b>松一下手</b>，等挣扎弱了再收，别一路按住。</li>
+    </ul>
+    <div class="mys-quote">水域位置（按稀有度递增）：河流 → 低地湖泊 → 山地湖泊 → 瀑布下游 → 近海 → 潮汐带（赶海）。海鱼还受潮汐影响，退潮时段是早上 5–7 点、傍晚 17–19 点、晚上 20–23 点。</div>
+    <p style="margin-top:10px">想刷特定鱼种的分布和时间，回到「做菜」页搜鱼名，或者看鱼表里的时段标注。</p>
+  </div>
+
+  <div class="mys-sec">
+    <h3>🌱 丰硕与奇异：两种完全相反的长法</h3>
+    <p>这两类都<b>不需要特殊种子</b>，普通种子就能种出来，区别只在<em>怎么摆</em>。</p>
+
+    <div class="mys-card" style="--mc:#9C7BE8">
+      <div class="t">丰硕作物（巨大 · 紫）</div>
+      <div class="d">条件：<b>同一种作物，连成一片</b>，每天浇水。<br>五格连成一线最稳，九宫格也行。</div>
+    </div>
+    <div class="mys-grid">
+      <span class="a">🌱</span><span class="a">🌱</span><span class="a">🌱</span>
+      <span class="a">🌱</span><span class="x">🌱</span><span class="a">🌱</span>
+      <span class="a">🌱</span><span class="a">🌱</span><span class="a">🌱</span>
+    </div>
+    <p style="text-align:center;font-size:11.5px;color:rgba(200,190,230,.55);margin-top:6px">同种连片，中心那株有机会变异</p>
+
+    <div class="mys-card" style="--mc:#FFB86B">
+      <div class="t">奇异作物（异形 · 紫）</div>
+      <div class="d">条件：<b>不同作物混种</b>，让它们挨在一起，每天浇水。<br>官方示例：3×3 只用两种作物，按 <b>A B A</b> 的列排列，中间一列容易出奇异。</div>
+    </div>
+    <div class="mys-grid">
+      <span class="a">🌶</span><span class="b">🌾</span><span class="a">🌶</span>
+      <span class="a">🌶</span><span class="x">🌾</span><span class="a">🌶</span>
+      <span class="a">🌶</span><span class="b">🌾</span><span class="a">🌶</span>
+    </div>
+    <p style="text-align:center;font-size:11.5px;color:rgba(200,190,230,.55);margin-top:6px">两种作物交错，交界处出奇异</p>
+  </div>
+
+  <div class="mys-sec">
+    <h3>👑 梦幻果王：怎么合成</h3>
+    <p>果王不是种出来的，是<b>把丰硕和奇异"喂"在一起长出来的</b>。</p>
+    <ul class="mys-list">
+      <li>先种出<b>成熟的丰硕作物</b>和<b>成熟的奇异作物</b>，而且必须是<em>同一种作物</em></li>
+      <li>把这两株<b>挖出来</b>，移栽到旁边相邻的空地</li>
+      <li><b>等 1 天</b>，位置会长出果王</li>
+      <li>需要种田等级到 <b>6 级</b></li>
+    </ul>
+    <div class="mys-quote">⚠️ 果王成熟后，会把<b>周围 4 格</b>的作物<em>全部吸走消失</em>——丰硕的、奇异的，一起没。所以合成前把旁边清空，别把好东西放边上。</div>
+    <p style="margin-top:10px">还有进阶版：完成<b>最高级种田任务（12 级）</b>后，有机会种出 <em>Radiant Dreamcrown</em>（闪耀果王）。</p>
+  </div>
+
+  <div class="mys-sec">
+    <h3>🧪 让变异更容易出的三个手段</h3>
+    <div class="mys-card" style="--mc:#8FE0BE">
+      <div class="t">① 精品提质肥</div>
+      <div class="d">用<b>植物类</b>原料做的肥料，提高高品质出率。冲果王之前先施，但记住<b>一株一个生长期只能施一次</b>。</div>
+    </div>
+    <div class="mys-card" style="--mc:#8FE0BE">
+      <div class="t">② 天天浇水，一天都别断</div>
+      <div class="d">变异全都挂在"持续浇水"上。断一天，那一轮基本白种，还会变瘦弱甚至招虫。</div>
+    </div>
+    <div class="mys-card" style="--mc:#8FE0BE">
+      <div class="t">③ 布局别乱改</div>
+      <div class="d">丰硕要"纯"（同种连片），奇异要"杂"（两种交错）。<b>一块地只能走一条路</b>，混着来两边都出不了。</div>
+    </div>
+  </div>
+
+  <div class="mys-sec">
+    <h3>❓ 常见问题</h3>
+    <div class="mys-card" style="--mc:#7E5FD0">
+      <div class="t">发光鱼一定是金色的吗？</div>
+      <div class="d">不是。发光只是"保底"，<b>至少紫色</b>，金色要靠运气，而且金色更难收线。</div>
+    </div>
+    <div class="mys-card" style="--mc:#7E5FD0">
+      <div class="t">为什么我种了半个月一个变异都没有？</div>
+      <div class="d">先检查布局：丰硕需要同种密集，奇异需要不同种相邻。再看浇水——变异和浇水是绑定的。最后看等级，果王要 6 级。</div>
+    </div>
+    <div class="mys-card" style="--mc:#7E5FD0">
+      <div class="t">果王能重复合成吗？</div>
+      <div class="d">能，但每次都要重新准备一对成熟的丰硕 + 奇异，因为合成会消耗掉它们和周围四格。</div>
+    </div>
+    <div class="mys-card" style="--mc:#7E5FD0">
+      <div class="t">异色花跟果王有关系吗？</div>
+      <div class="d">没有，两套系统。花靠杂交出颜色，作物靠布局出形态，别混在一起想。</div>
+    </div>
+  </div>
+
+  <div class="author">
+    <img class="qrimg" alt="小红书二维码">
+    <p>作者 <b>fofo</b></p>
+    <p>扫码找我，有想要的功能直接说</p>
+  </div>
+</div>
+
 <div id="wipe">
   <div class="wipe-bg"></div>
   <div class="wipe-parts" id="wipeParts"></div>
@@ -582,6 +761,7 @@ body.farm-mode .bgstars span{opacity:.22}
     <button data-go="cook">🍳 做菜</button>
     <button class="on" data-go="farm">🌱 种田</button>
     <button data-go="flower">🌸 种花</button>
+    <button data-go="mystic">🔮 异色</button>
   </div>
 
     <div class="stats">
@@ -719,6 +899,7 @@ body.farm-mode .bgstars span{opacity:.22}
     <button data-go="cook">🍳 做菜</button>
     <button data-go="farm">🌱 种田</button>
     <button class="on" data-go="flower">🌸 种花</button>
+    <button data-go="mystic">🔮 异色</button>
   </div>
 
     <div class="stats">
@@ -1188,6 +1369,7 @@ var curView="cook";
 var WIPE_THEME={
   farm:{cls:"farm", icon:"🌱", label:"种田手册", parts:["🌿","🍃","🌾","✨"]},
   flower:{cls:"flower", icon:"🌸", label:"种花手册", parts:["🌸","🌷","💮","✨"]},
+  mystic:{cls:"mystic", icon:"🔮", label:"异色专题", parts:["✦","✧","✴","☾"]},
   cook:{cls:"cook", icon:"🍳", label:"菜谱图鉴", parts:["✦","✧","★","🍃"]}
 };
 function playWipe(next){
@@ -1217,11 +1399,13 @@ function goView(next){
     $("viewCook").style.display=next==="cook"?"block":"none";
     $("viewFarm").style.display=next==="farm"?"block":"none";
     $("viewFlower").style.display=next==="flower"?"block":"none";
-    document.body.classList.toggle("farm-mode",next!=="cook");
+    $("viewMystic").style.display=next==="mystic"?"block":"none";
+    document.body.classList.toggle("farm-mode",next!=="cook"&&next!=="mystic");
+    document.body.classList.toggle("mystic-mode",next==="mystic");
     var nb=document.querySelectorAll(".hnav button");
     for(var q=0;q<nb.length;q++){ nb[q].classList.toggle("on", nb[q].dataset.go===next); }
     window.scrollTo(0,0);
-    var el=next==="cook"?$("viewCook"):(next==="farm"?$("viewFarm"):$("viewFlower"));
+    var el=next==="cook"?$("viewCook"):(next==="farm"?$("viewFarm"):(next==="flower"?$("viewFlower"):$("viewMystic")));
     el.classList.remove("enter");
     void el.offsetWidth;
     el.classList.add("enter");

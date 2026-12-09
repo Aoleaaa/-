@@ -230,7 +230,7 @@ button.copy:active{background:#F7F2EA}
 }
 .wipe-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
   justify-content:center;z-index:3;gap:10px}
-.wipe-ico{font-size:56px;opacity:0;filter:drop-shadow(0 8px 16px rgba(0,0,0,.18))}
+.wipe-ico{font-size:64px;opacity:0;filter:drop-shadow(0 0 26px rgba(255,255,255,.85)) drop-shadow(0 10px 18px rgba(0,0,0,.22))}
 #wipe.run .wipe-ico{animation:wipeIco .86s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes wipeIco{
   0%,12%{opacity:0;transform:scale(.35) rotate(-22deg)}
@@ -244,9 +244,9 @@ button.copy:active{background:#F7F2EA}
 #wipe.run .wipe-label{animation:wipeLabel .86s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes wipeLabel{
   0%,20%{opacity:0;transform:translateY(10px)}
-  40%{opacity:.95;transform:translateY(0)}
-  72%{opacity:.95}
-  100%{opacity:0}
+  40%{opacity:.95;transform:translateY(0);letter-spacing:7px}
+  72%{opacity:.95;letter-spacing:7px}
+  100%{opacity:0;letter-spacing:10px}
 }
 .wipe-parts{position:absolute;inset:0;overflow:hidden;z-index:2}
 .wipe-parts span{position:absolute;opacity:0;animation:wipePart .9s ease-out forwards}
@@ -254,6 +254,47 @@ button.copy:active{background:#F7F2EA}
   0%{opacity:0;transform:translateY(24px) scale(.5) rotate(0)}
   25%{opacity:.95}
   100%{opacity:0;transform:translateY(-90px) scale(1.15) rotate(24deg)}
+}
+
+/* 第二层光幕（错开节奏，制造层次） */
+#wipe .wipe-bg2{position:absolute;inset:0;clip-path:inset(0 0 100% 0);opacity:.55;
+  background:linear-gradient(160deg,#FFFFFF,#EAFFF6 55%,#FFE6F2);mix-blend-mode:screen}
+#wipe.run .wipe-bg2{animation:wipeSweep2 .92s cubic-bezier(.5,0,.4,1) forwards}
+@keyframes wipeSweep2{
+  0%{clip-path:inset(0 0 100% 0)}
+  33%{clip-path:inset(0 0 0 0)}
+  64%{clip-path:inset(0 0 0 0)}
+  100%{clip-path:inset(100% 0 0 0)}
+}
+
+/* 盖满瞬间的白闪 */
+#wipe .wipe-flash{position:absolute;inset:0;opacity:0;z-index:2;
+  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.95),rgba(255,255,255,0) 65%)}
+#wipe.run .wipe-flash{animation:wipeFlash .86s ease-out forwards}
+@keyframes wipeFlash{
+  0%,30%{opacity:0}
+  42%{opacity:.85}
+  58%{opacity:.35}
+  100%{opacity:0}
+}
+
+/* 扩散光环 */
+#wipe .wipe-ring{position:absolute;left:50%;top:50%;width:148px;height:148px;
+  margin:-74px 0 0 -74px;border-radius:50%;border:2px solid rgba(255,255,255,.9);
+  opacity:0;z-index:3;pointer-events:none}
+#wipe .wipe-ring.r2{width:96px;height:96px;margin:-48px 0 0 -48px;border-color:rgba(255,255,255,.6)}
+#wipe.run .wipe-ring{animation:wipeRing .9s cubic-bezier(.2,.8,.3,1) forwards}
+#wipe.run .wipe-ring.r2{animation:wipeRing2 .9s .06s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes wipeRing{
+  0%,16%{opacity:0;transform:scale(.25)}
+  40%{opacity:.95;transform:scale(1)}
+  72%{opacity:.25;transform:scale(1.35)}
+  100%{opacity:0;transform:scale(1.7)}
+}
+@keyframes wipeRing2{
+  0%,20%{opacity:0;transform:scale(.2)}
+  44%{opacity:.8;transform:scale(1.1)}
+  100%{opacity:0;transform:scale(1.9)}
 }
 }
 
@@ -282,6 +323,21 @@ body.mystic-mode .bgstars span{color:#8E7BC8;opacity:.35}
   color:rgba(220,210,250,.7)}
 .mystic .hnav button.on{background:linear-gradient(135deg,#B79CFF,#8E6BE8);color:#fff;
   border-color:transparent;box-shadow:0 4px 16px rgba(140,100,230,.5)}
+/* 资料表 */
+.dtable{overflow-x:auto;margin-top:10px;border-radius:14px;box-shadow:0 3px 12px rgba(180,160,120,.12)}
+.dtable table{border-collapse:collapse;width:100%;min-width:460px;font-size:12px;background:#fff}
+.dtable th{background:#F6EFE2;color:#7A5C3E;font-weight:800;padding:8px 10px;text-align:left;white-space:nowrap}
+.dtable td{padding:8px 10px;border-top:1px solid #F3EBDC;color:#5C5548;line-height:1.6}
+.dtable td:first-child{font-weight:700;color:#4E7A34;white-space:nowrap}
+.dtable tr:nth-child(even) td{background:#FFFCF5}
+.rankrow{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:11px;background:#FFFDF8;
+  border:1.5px solid #F1EBE0;margin-bottom:6px;font-size:12.5px}
+.rankrow .no{width:19px;height:19px;border-radius:50%;background:#F1E9FF;color:#7B5BC0;font-size:11px;
+  font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 19px}
+.rankrow .nm{flex:1;font-weight:700;color:#4A4458}
+.rankrow .hp{color:#D16A85;font-weight:800;font-size:12.5px}
+.rankrow.top{background:linear-gradient(135deg,#FFF6DC,#FFEFC2);border-color:#F2DFA8}
+.rankrow.top .no{background:#FFD36E;color:#7A5310}
 .mys-sec{background:rgba(255,255,255,.045);border:1px solid rgba(170,140,240,.16);
   border-radius:20px;padding:16px 16px 14px;margin-bottom:13px;
   box-shadow:0 6px 22px rgba(20,10,40,.35);position:relative;overflow:hidden}
@@ -551,6 +607,12 @@ body.mystic-mode .bgstars span{color:#8E7BC8;opacity:.35}
 
 
   <div class="panel">
+    <h3>🏆 回体力最多的 10 道菜</h3>
+    <p class="desc">按恢复体力从高到低排的，赶时间补体力照这个做。</p>
+    <div id="hpRank"></div>
+  </div>
+
+  <div class="panel">
     <h3>🎲 不知道今天做什么？</h3>
     <div class="dice">
       <button class="dicebtn" id="diceBtn">随机抽一道</button>
@@ -747,7 +809,11 @@ body.mystic-mode .bgstars span{color:#8E7BC8;opacity:.35}
 
 <div id="wipe">
   <div class="wipe-bg"></div>
+  <div class="wipe-bg2"></div>
+  <div class="wipe-flash"></div>
   <div class="wipe-parts" id="wipeParts"></div>
+  <div class="wipe-ring"></div>
+  <div class="wipe-ring r2"></div>
   <div class="wipe-mid">
     <div class="wipe-ico" id="wipeIco">🌱</div>
     <div class="wipe-label" id="wipeLabel">种田手册</div>
@@ -867,6 +933,86 @@ body.mystic-mode .bgstars span{color:#8E7BC8;opacity:.35}
       <div class="step"><i>02</i><b>同批播种</b><span>同一天播下，浇水、收获都同步</span></div>
       <div class="step"><i>03</i><b>留一小块混种</b><span>专门养异形，别和主田混在一起</span></div>
     </div>
+  </div>
+
+  <div class="wood">
+    <h3>🌾 17 种作物速查</h3>
+    <p>分成两类：<b>1 天作物只收 1 次</b>，<b>2 天作物能收 3 次</b>（而且收完还留在地里）。格连商店的种子统一 <b>2 碎钱</b>，每种每天限 20 颗。</p>
+    <div class="dtable">
+      <table>
+        <tr><th>作物</th><th>成熟</th><th>收成</th><th>种子来源</th></tr>
+        <tr><td>小麦</td><td>1 天</td><td>1 次</td><td>格连商店</td></tr>
+        <tr><td>辣椒</td><td>1 天</td><td>1 次</td><td>格连商店</td></tr>
+        <tr><td>水稻</td><td>1 天</td><td>1 次</td><td>格连商店</td></tr>
+        <tr><td>番茄</td><td>2 天</td><td>3 次</td><td>格连商店</td></tr>
+        <tr><td>土豆</td><td>2 天</td><td>3 次</td><td>格连商店</td></tr>
+        <tr><td>胡萝卜</td><td>2 天</td><td>3 次</td><td>格连商店</td></tr>
+        <tr><td>菠萝</td><td>2 天</td><td>3 次</td><td>格连商店</td></tr>
+        <tr><td>甜瓜</td><td>2 天</td><td>3 次</td><td>格连商店</td></tr>
+        <tr><td>玉米</td><td>2 天</td><td>3 次</td><td>格连商店</td></tr>
+        <tr><td>卷心菜</td><td>2 天</td><td>3 次</td><td>格连商店</td></tr>
+        <tr><td>茄子</td><td>2 天</td><td>3 次</td><td>格连商店</td></tr>
+        <tr><td>草莓</td><td>2 天</td><td>3 次</td><td>格连商店</td></tr>
+        <tr><td>黄瓜</td><td>2 天</td><td>3 次</td><td>格连商店</td></tr>
+        <tr><td>大蒜</td><td>1 天</td><td>1 次</td><td>小岛宝箱</td></tr>
+        <tr><td>火龙果</td><td>1 天</td><td>1 次</td><td>小岛宝箱</td></tr>
+        <tr><td>蓝莓</td><td>2 天</td><td>3 次</td><td>雪季小岛宝箱</td></tr>
+        <tr><td>百香果</td><td>2 天</td><td>3 次</td><td>云果作物园</td></tr>
+      </table>
+    </div>
+    <p>💡 2 天作物的第三次收完后会变成<b>枯萎植株</b>，可以收去堆肥——别直接丢掉。</p>
+  </div>
+
+  <div class="wood">
+    <h3>🪴 田地、浇水与稻草人</h3>
+    <div class="flow">
+      <div class="step"><i>田地</i><b>35 → 90 格</b><span>初始 35 格，随卢卡树等级提升，最高 90 格</span></div>
+      <div class="step"><i>浇水</i><b>一次 6 格</b><span>吃了料理增益能到 12 格，水无限</span></div>
+      <div class="step"><i>天气</i><b>雨雪=浇水</b><span>下雨下雪那天可以偷懒</span></div>
+    </div>
+    <div class="tipbox" style="margin-top:10px"><b>稻草人</b><br>能看顾 <b>30 株</b>相连的作物，缺水时会显示提示图标。和云果的好感度到 5 级后，云果会通过稻草人帮你浇水——忙的时候很救命。</div>
+    <div class="tipbox" style="margin-top:8px"><b>访客能帮你浇水</b><br>好友来你星球也能浇，杂交和变异概率都会更稳。</div>
+  </div>
+
+  <div class="wood">
+    <h3>📈 种田等级解锁什么</h3>
+    <div class="dtable">
+      <table>
+        <tr><th>等级</th><th>解锁</th></tr>
+        <tr><td>1 级</td><td>开始有几率出<b>丰硕 / 奇异</b>作物</td></tr>
+        <tr><td>2 级</td><td>堆肥桶；商店开卖小麦、番茄</td></tr>
+        <tr><td>3 级</td><td>土豆 / 胡萝卜 / 菠萝；<b>精品提质肥</b>配方</td></tr>
+        <tr><td>5 级</td><td>卷心菜 / 茄子；<b>速生促根肥</b>配方</td></tr>
+        <tr><td>6 级</td><td><b>梦幻果王</b>解锁</td></tr>
+        <tr><td>12 级</td><td>有机会种出<b>闪耀果王</b></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="wood">
+    <h3>🌳 果树与灌木</h3>
+    <p>树和灌木<b>3 天成熟，不用浇水</b>，但树苗之间要留间距。有 5 种树会结果，收果的方式是<b>把树砍了</b>。</p>
+    <div class="dtable">
+      <table>
+        <tr><th>树</th><th>果实</th><th>还能掉什么</th></tr>
+        <tr><td>苹果树</td><td>苹果</td><td>碎木、原木、树胶</td></tr>
+        <tr><td>李子树</td><td>李子</td><td>碎木、原木、树胶</td></tr>
+        <tr><td>芒果树</td><td>芒果</td><td>碎木、火焰木、树胶</td></tr>
+        <tr><td>牛油果树</td><td>牛油果</td><td>碎木、火焰木、树胶</td></tr>
+        <tr><td>仙人掌</td><td>仙人掌果</td><td>仙人掌纤维</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="wood">
+    <h3>🏪 菜市怎么卖才不亏</h3>
+    <ul class="mys-list" style="padding-left:18px">
+      <li>菜市<b>每周换 3 种加成作物</b>，价格加成最高 <b>+100%</b>。</li>
+      <li>本周收的算 <b>Fresh</b>；更早收的算 <b>Carryover</b>，售价<b>直接砍半</b>。</li>
+      <li>每天每种作物最多卖 <b>100 个</b>，囤多了也卖不掉。</li>
+      <li>价格在服务器时间 <b>12:00 和 20:00</b> 变动；前一天全服收得越多，今天越便宜。</li>
+      <li>可以到好友星球，用<b>他们的菜价</b>卖。</li>
+    </ul>
   </div>
 
   <div class="wood">
@@ -1170,6 +1316,18 @@ function renderCart(){
     return '<span class="cname" data-i="'+i+'">'+c.n+(c.q>1?" ×"+c.q:"")+' · '+(c.p*c.q)+'</span>';
   }).join("");
   manual=null; syncTotal(); renderMake();
+
+// 体力榜
+(function(){
+  var box=document.getElementById("hpRank");
+  if(!box) return;
+  var list=DATA.filter(function(d){return (d.s||0)>0;})
+    .slice().sort(function(a,b){return (b.s||0)-(a.s||0);}).slice(0,10);
+  box.innerHTML=list.map(function(d,i){
+    return '<div class="rankrow'+(i===0?' top':'')+'"><span class="no">'+(i+1)+'</span>'
+      +'<span class="nm">'+d.t+'</span><span class="hp">❤ '+d.s+'</span></div>';
+  }).join("");
+})();
 }
 function autoTotal(){ return cart.reduce(function(a,c){return a+c.p*c.q;},0); }
 function syncTotal(){

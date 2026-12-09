@@ -209,6 +209,8 @@ button.copy:active{background:#F7F2EA}
 .author img{width:104px;height:104px;border-radius:10px;display:block;margin:0 auto 8px}
 .author p{margin:0;font-size:11px;color:#B6AFC0;line-height:1.95}
 .author b{color:#8B8499;font-size:11.5px}
+.visitstat{text-align:center;font-size:11.5px;color:#B6AFC0;margin:16px 0 2px;line-height:2}
+.visitstat b{color:#8B8499;font-weight:800;font-size:12.5px}
 
 /* ===== 切屏 ===== */
 #wipe{position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:0;overflow:hidden}
@@ -553,6 +555,10 @@ body.farm-mode .bgstars span{opacity:.22}
     售价只跟食材原价和熟练度有关，跟菜本身「贵不贵」无关——所以高体力菜不一定赚钱。
   </div>
   <div class="footnote">数据整理自公开攻略 · 公测版本 2026.12<br>点卡片右上角 ☆ 可以把常做的菜收起来 🌙</div>
+
+  <div class="visitstat">
+    👀 累计 <b id="busuanzi_value_site_pv">—</b> 次浏览 · <b id="busuanzi_value_site_uv">—</b> 位访客
+  </div>
 
   <div class="author">
     <img class="qrimg" alt="小红书二维码">
@@ -1264,5 +1270,6 @@ syncTotal();
 
 render();
 </script>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </body>
 </html>

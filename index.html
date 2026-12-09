@@ -254,14 +254,17 @@ button.copy:active{background:#F7F2EA}
   100%{opacity:0;transform:translateY(-90px) scale(1.15) rotate(24deg)}
 }
 }
-.viewbtn{position:fixed;left:18px;bottom:20px;z-index:60;border:none;cursor:pointer;
-  padding:12px 18px;border-radius:999px;font-weight:800;font-size:13.5px;color:#fff;
-  background:linear-gradient(135deg,#7FC96B,#4FA05C);box-shadow:0 8px 22px rgba(90,150,90,.45);
-  display:flex;align-items:center;gap:6px;transition:transform .15s}
-.viewbtn:active{transform:scale(.94)}
-.viewbtn.cook{background:linear-gradient(135deg,#FFB86B,#F08A5D);box-shadow:0 8px 22px rgba(230,140,90,.45)}
+
 body.farm-mode{background:#FBF7EC}
 body.farm-mode .bgstars span{opacity:.22}
+.hnav{display:flex;gap:7px;margin-top:13px;position:relative;z-index:3}
+.hnav button{flex:1;padding:9px 4px;border-radius:13px;border:2px solid rgba(255,255,255,.75);
+  background:rgba(255,255,255,.42);color:rgba(74,68,88,.72);font-weight:800;font-size:12.5px;
+  cursor:pointer;transition:.15s}
+.hnav button:active{transform:scale(.97)}
+.hnav button.on{background:#fff;color:#3F6B5C;border-color:#fff;box-shadow:0 3px 12px rgba(110,100,90,.16)}
+.farm .hnav button.on{color:#4E7A34}
+.flower .hnav button.on{color:#A4568B}
 .enter{animation:viewIn .42s cubic-bezier(.2,.8,.3,1) both}
 @keyframes viewIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
 
@@ -329,11 +332,7 @@ body.farm-mode .bgstars span{opacity:.22}
 /* ===== 花与表格 ===== */
 .flower header{background:linear-gradient(135deg,#FFD6E7,#E7D1FF 55%,#FFF0B8)}
 .flower .stat b{color:#A4568B}
-.nettabs{display:flex;gap:8px;margin:2px 0 12px}
-.nettabs button{flex:1;padding:9px;border-radius:13px;border:2px solid #E6E0CC;background:#fff;
-  color:#8B8499;font-weight:800;font-size:13px;cursor:pointer}
-.nettabs button.on{background:linear-gradient(135deg,#CDEFB4,#A8DFC4);color:#3E5A2A;border-color:transparent}
-.flower .nettabs button.on{background:linear-gradient(135deg,#FFD6E7,#E7D1FF);color:#8A3F73}
+
 .ftable{overflow-x:auto;margin-top:10px;-webkit-overflow-scrolling:touch;border-radius:14px;
   box-shadow:0 3px 12px rgba(180,160,120,.12)}
 .ftable table{border-collapse:collapse;width:100%;min-width:600px;font-size:12px;background:#fff}
@@ -438,6 +437,12 @@ body.farm-mode .bgstars span{opacity:.22}
 </svg>
     <h1>星布谷地 · 菜谱图鉴<span class="en">PETIT PLANET COOKBOOK</span></h1>
     <div class="sub">🍃 搜菜名 / 材料 / 厨具 —— 输入「龙虾」试试，看哪些菜要用它 · by fofo</div>
+  <div class="hnav">
+    <button class="on" data-go="cook">🍳 做菜</button>
+    <button data-go="farm">🌱 种田</button>
+    <button data-go="flower">🌸 种花</button>
+  </div>
+
     <div class="stats">
       <div class="stat"><b>153</b><span>菜谱总数</span></div>
       <div class="stat"><b>190</b><span>最高体力</span></div>
@@ -567,17 +572,18 @@ body.farm-mode .bgstars span{opacity:.22}
   <header>
     <h1>星布谷地 · 种田手册<span class="en">FARMING HANDBOOK</span></h1>
     <div class="sub">🌾 配肥 · 变异 · 浇水，一块地都别浪费</div>
+  <div class="hnav">
+    <button data-go="cook">🍳 做菜</button>
+    <button class="on" data-go="farm">🌱 种田</button>
+    <button data-go="flower">🌸 种花</button>
+  </div>
+
     <div class="stats">
       <div class="stat"><b>3</b><span>种肥料</span></div>
       <div class="stat"><b>3</b><span>种变异</span></div>
       <div class="stat"><b>6</b><span>格 / 次浇水</span></div>
     </div>
   </header>
-
-  <div class="nettabs">
-    <button class="on" data-go="farm">🌱 种田手册</button>
-    <button data-go="flower">🌸 种花手册</button>
-  </div>
 
   <div class="wood">
     <h3>🧪 三种肥料：投什么，出什么</h3>
@@ -703,17 +709,18 @@ body.farm-mode .bgstars span{opacity:.22}
   <header>
     <h1>星布谷地 · 种花手册<span class="en">FLOWER HANDBOOK</span></h1>
     <div class="sub">🌸 14 个花系 · 93 种 · 一步步杂交出来</div>
+  <div class="hnav">
+    <button data-go="cook">🍳 做菜</button>
+    <button data-go="farm">🌱 种田</button>
+    <button class="on" data-go="flower">🌸 种花</button>
+  </div>
+
     <div class="stats">
       <div class="stat"><b>14</b><span>个花系</span></div>
       <div class="stat"><b>93</b><span>种颜色</span></div>
       <div class="stat"><b>10</b><span>株 / 天上限</span></div>
     </div>
   </header>
-
-  <div class="nettabs">
-    <button data-go="farm">🌱 种田手册</button>
-    <button class="on" data-go="flower">🌸 种花手册</button>
-  </div>
 
   <div class="wood">
     <h3>🌷 先搞懂基础</h3>
@@ -809,7 +816,6 @@ body.farm-mode .bgstars span{opacity:.22}
   </div>
 </div>
 
-<button class="viewbtn" id="viewBtn">🌱 去种田</button>
 <button class="fish" id="fishBtn" title="摸鱼">🐟<b id="fishCount">0</b></button>
 <div class="pops" id="pops"></div>
 <script>
@@ -1206,9 +1212,8 @@ function goView(next){
     $("viewFarm").style.display=next==="farm"?"block":"none";
     $("viewFlower").style.display=next==="flower"?"block":"none";
     document.body.classList.toggle("farm-mode",next!=="cook");
-    var b=$("viewBtn");
-    b.textContent=next==="cook"?"🌱 去种田":"🍳 回做菜";
-    b.classList.toggle("cook",next!=="cook");
+    var nb=document.querySelectorAll(".hnav button");
+    for(var q=0;q<nb.length;q++){ nb[q].classList.toggle("on", nb[q].dataset.go===next); }
     window.scrollTo(0,0);
     var el=next==="cook"?$("viewCook"):(next==="farm"?$("viewFarm"):$("viewFlower"));
     el.classList.remove("enter");
@@ -1216,13 +1221,12 @@ function goView(next){
     el.classList.add("enter");
   },340);
 }
-$("viewBtn").addEventListener("click",function(){ goView(curView==="cook"?"farm":"cook"); });
-var nts=document.querySelectorAll(".nettabs");
-for(var ni=0;ni<nts.length;ni++){
-  nts[ni].addEventListener("click",function(e){
-    var b=e.target.closest("button[data-go]");
-    if(!b)return;
-    goView(b.dataset.go);
+var navAll=document.querySelectorAll(".hnav button");
+for(var ni=0;ni<navAll.length;ni++){
+  navAll[ni].addEventListener("click",function(){
+    var t=this.dataset.go;
+    if(t===curView) return;
+    goView(t);
   });
 }
 

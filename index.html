@@ -182,6 +182,65 @@ button.copy:active{background:#F7F2EA}
 
 .footnote{text-align:center;color:#B6AFC0;font-size:11.5px;margin:22px 0 0;line-height:1.9}
 
+/* ===== 切屏 ===== */
+#wipe{position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,#8FCB6E,#5FA84E 40%,#8B5E3C 62%,#6B4226);}
+#wipe.run{animation:wipeRun .62s cubic-bezier(.5,0,.4,1) forwards}
+@keyframes wipeRun{
+  0%{opacity:1;clip-path:inset(0 0 100% 0)}
+  45%{opacity:1;clip-path:inset(0 0 0 0)}
+  55%{opacity:1;clip-path:inset(0 0 0 0)}
+  100%{opacity:1;clip-path:inset(100% 0 0 0)}
+}
+.viewbtn{position:fixed;left:18px;bottom:20px;z-index:60;border:none;cursor:pointer;
+  padding:12px 18px;border-radius:999px;font-weight:800;font-size:13.5px;color:#fff;
+  background:linear-gradient(135deg,#7FC96B,#4FA05C);box-shadow:0 8px 22px rgba(90,150,90,.45);
+  display:flex;align-items:center;gap:6px;transition:transform .15s}
+.viewbtn:active{transform:scale(.94)}
+.viewbtn.cook{background:linear-gradient(135deg,#FFB86B,#F08A5D);box-shadow:0 8px 22px rgba(230,140,90,.45)}
+body.farm-mode{background:#FBF7EC}
+body.farm-mode .bgstars span{opacity:.22}
+.enter{animation:viewIn .42s cubic-bezier(.2,.8,.3,1) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+
+/* ===== 种田页 ===== */
+.farm{background:#FBF7EC}
+.farm header{background:linear-gradient(135deg,#BFE49A,#9AD07A 55%,#F2D9A8)}
+.farm .stat b{color:#4E7A34}
+.farm h1{color:#3E5A2A}
+.farm .sub{color:rgba(62,90,42,.78)}
+.farm .panel{border:2px solid #E6E0CC}
+.wood{background:linear-gradient(180deg,#F6EAD6,#EFE0C6);border:2px solid #DCC9A6;
+  border-radius:20px;padding:15px 16px;margin-bottom:13px;box-shadow:0 4px 14px rgba(180,160,120,.16)}
+.wood h3{margin:0 0 4px;font-size:15.5px;color:#6B4A2A;display:flex;align-items:center;gap:7px}
+.wood p{margin:6px 0 0;font-size:13px;color:#7A5C3E;line-height:1.75}
+.fert{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:14px;
+  background:#fff;margin-top:9px;border-left:5px solid var(--fc,#9AD07A)}
+.fert .ico{font-size:20px;line-height:1}
+.fert .txt{flex:1}
+.fert b{font-size:14px;color:#4A4458}
+.fert span{display:block;font-size:12.5px;color:#8B8499;margin-top:2px;line-height:1.65}
+.fert em{font-style:normal;color:#C0673E;font-weight:700}
+
+.grids{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;align-items:flex-start}
+.gbox{text-align:center;flex:0 0 auto}
+.g5{display:grid;grid-template-columns:repeat(5,54px);grid-auto-rows:54px;gap:5px}
+.g3{display:grid;grid-template-columns:repeat(3,54px);grid-auto-rows:54px;gap:5px}
+.gbox .cap{font-size:12px;color:#7A5C3E;margin-top:6px;line-height:1.5}
+.gcell{width:50px;height:50px;border-radius:10px;border:2px dashed #D8C7A4;background:#FFFDF7;
+  display:inline-block;margin:2px;line-height:46px;font-size:19px;vertical-align:top}
+.gcell.plan{background:#E8F5DC;border:2px solid #9AD07A;border-style:solid}
+.gcell.empty{border-style:dashed;background:transparent}
+.grow{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.tipbox{background:#fff;border-radius:14px;padding:11px 13px;font-size:12.5px;color:#6A637A;line-height:1.8;
+  border:1.5px solid #EDE6D6;flex:1;min-width:150px}
+.tipbox b{color:#4E7A34}
+.flow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.step{flex:1;min-width:110px;background:#fff;border-radius:14px;padding:10px 12px;border:1.5px solid #EDE6D6}
+.step i{display:block;font-size:11px;color:#B6AFC0;font-style:normal}
+.step b{font-size:13px;color:#4E7A34}
+.step span{display:block;font-size:12px;color:#8B8499;margin-top:3px;line-height:1.6}
+
 /* ===== 开屏 ===== */
 #splash{
   position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;
@@ -258,7 +317,7 @@ button.copy:active{background:#F7F2EA}
   <div class="sp-tip">轻触任意处进入</div>
 </div>
 <div class="bgstars" id="bg"><span style="left:0%;top:0%;font-size:9px;animation-delay:0.0s">✦</span><span style="left:37%;top:53%;font-size:12px;animation-delay:0.6s">✧</span><span style="left:74%;top:10%;font-size:15px;animation-delay:1.2s">·</span><span style="left:15%;top:63%;font-size:18px;animation-delay:1.8s">★</span><span style="left:52%;top:20%;font-size:21px;animation-delay:2.4s">ᐟ</span><span style="left:89%;top:73%;font-size:9px;animation-delay:3.0s">✦</span><span style="left:30%;top:30%;font-size:12px;animation-delay:3.6s">✧</span><span style="left:67%;top:83%;font-size:15px;animation-delay:4.2s">·</span><span style="left:8%;top:40%;font-size:18px;animation-delay:4.8s">★</span><span style="left:45%;top:93%;font-size:21px;animation-delay:5.4s">ᐟ</span><span style="left:82%;top:50%;font-size:9px;animation-delay:6.0s">✦</span><span style="left:23%;top:7%;font-size:12px;animation-delay:6.6s">✧</span><span style="left:60%;top:60%;font-size:15px;animation-delay:7.2s">·</span><span style="left:1%;top:17%;font-size:18px;animation-delay:7.8s">★</span><span style="left:38%;top:70%;font-size:21px;animation-delay:8.4s">ᐟ</span><span style="left:75%;top:27%;font-size:9px;animation-delay:9.0s">✦</span></div>
-<div class="wrap">
+<div class="wrap" id="viewCook">
   <header>
     <svg class="deco" width="120" height="120" viewBox="0 0 120 120" fill="none">
 <circle cx="70" cy="46" r="26" fill="#fff" opacity=".55"/>
@@ -394,6 +453,115 @@ button.copy:active{background:#F7F2EA}
   </div>
   <div class="footnote">数据整理自公开攻略 · 公测版本 2026.12<br>点卡片右上角 ☆ 可以把常做的菜收起来 🌙</div>
 </div>
+<div id="wipe"></div>
+<div class="wrap farm" id="viewFarm" style="display:none">
+  <header>
+    <h1>星布谷地 · 种田手册<span class="en">FARMING HANDBOOK</span></h1>
+    <div class="sub">🌾 配肥 · 变异 · 浇水，一块地都别浪费</div>
+    <div class="stats">
+      <div class="stat"><b>3</b><span>种肥料</span></div>
+      <div class="stat"><b>3</b><span>种变异</span></div>
+      <div class="stat"><b>4</b><span>格 / 次浇水</span></div>
+    </div>
+  </header>
+
+  <div class="wood">
+    <h3>🧪 三种肥料：投什么，出什么</h3>
+    <p>肥料桶里放什么原料，就偏向出哪种肥。投料越多、品质越高，对应肥的出率越高——但<b>不是百分百只出一种</b>。</p>
+    <div class="fert" style="--fc:#B98CE8">
+      <div class="ico">🌿</div>
+      <div class="txt"><b>精品提质肥</b>
+        <span>投 <b>植物类</b>原料（蔬菜 / 鲜花 / 作物）→ 提高高品质出率。<em>种紫菜、金菜的主力肥。</em></span></div>
+    </div>
+    <div class="fert" style="--fc:#E8B33C">
+      <div class="ico">🍎</div>
+      <div class="txt"><b>硕果累累肥</b>
+        <span>投 <b>食物类</b>原料 → 一株多结果，产量上去。<em>适合刷数量、填订单。</em></span></div>
+    </div>
+    <div class="fert" style="--fc:#7FB8D8">
+      <div class="ico">🐌</div>
+      <div class="txt"><b>速生促根肥</b>
+        <span>投 <b>生物类</b>原料（虫、鱼、海鲜）→ 长得快，但会拉低品质。<em>赶时间用，别拿它种紫菜。</em></span></div>
+    </div>
+    <p>⚠️ <b>每株作物一个生长期只能施一次肥</b>，不能叠加。播种后就施，别等快熟了才想起来。</p>
+  </div>
+
+  <div class="wood">
+    <h3>🧬 变异作物三兄弟</h3>
+    <p>紫色作物不是种出来的，是<b>变异</b>出来的。三种变异条件完全不同：</p>
+
+    <div class="fert" style="--fc:#9AD07A">
+      <div class="ico">🌿</div>
+      <div class="txt"><b>巨大作物（紫）</b>
+        <span>同一种作物<b>高密度连种</b> + 持续浇水。5 格连成一线最稳，九宫格也行。大约 50 株出 1 株。</span></div>
+    </div>
+    <div class="grids">
+      <div class="gbox">
+        <div class="g5">
+          <span class="gcell plan">🌱</span><span class="gcell plan">🌱</span><span class="gcell plan">🌱</span><span class="gcell plan">🌱</span><span class="gcell plan">🌱</span>
+        </div>
+        <div class="cap">五连直线（最稳）</div>
+      </div>
+      <div class="gbox">
+        <div class="g3">
+          <span class="gcell plan">🌱</span><span class="gcell plan">🌱</span><span class="gcell plan">🌱</span>
+          <span class="gcell plan">🌱</span><span class="gcell empty"></span><span class="gcell plan">🌱</span>
+          <span class="gcell plan">🌱</span><span class="gcell plan">🌱</span><span class="gcell plan">🌱</span>
+        </div>
+        <div class="cap">九宫格（中心留空）</div>
+      </div>
+    </div>
+
+    <div class="fert" style="--fc:#B98CE8">
+      <div class="ico">🌀</div>
+      <div class="txt"><b>异形作物（紫）</b>
+        <span><b>不同种类交错混种</b>（至少两种作物相邻），才会触发跨品类变异。大约 100 株出 1 株，比巨大还难。</span></div>
+    </div>
+    <div class="grids">
+      <div class="gbox">
+        <div class="g3">
+          <span class="gcell plan">🌱</span><span class="gcell plan">🥕</span><span class="gcell plan">🌱</span>
+          <span class="gcell plan">🥕</span><span class="gcell plan">🌱</span><span class="gcell plan">🥕</span>
+          <span class="gcell plan">🌱</span><span class="gcell plan">🥕</span><span class="gcell plan">🌱</span>
+        </div>
+        <div class="cap">两种作物交错</div>
+      </div>
+    </div>
+
+    <div class="fert" style="--fc:#E8B33C">
+      <div class="ico">✨</div>
+      <div class="txt"><b>金色奇特作物</b>
+        <span>地里<b>同时存在成熟的巨大作物 + 异形作物</b>（两颗都不能摘走），才可能变异出金色。条件最苛刻。</span></div>
+    </div>
+    <p>💡 关键：<b>别急着收</b>。巨大和异形一旦摘掉，金色就没了——想冲金，就让它俩一直在田里当"邻居"。</p>
+  </div>
+
+  <div class="wood">
+    <h3>💧 日常养护，别偷懒</h3>
+    <div class="grow">
+      <div class="tipbox"><b>水是无限的</b><br>水桶取水不消耗，一次洒水覆盖 <b>4 格</b>，顺着地块连片浇。</div>
+      <div class="tipbox"><b>缺水会退化</b><br>浇水不足 → 作物变<b>瘦弱</b>，产量和品质一起掉。</div>
+      <div class="tipbox"><b>3 天不浇长虫</b><br>连续 3 天没浇水，必然生虫，直接毁一轮。</div>
+    </div>
+  </div>
+
+  <div class="wood">
+    <h3>🗓 一轮冲紫菜的流程</h3>
+    <div class="flow">
+      <div class="step"><i>STEP 1</i><b>规划地块</b><span>定好要冲哪种菜，同种连成 5 格或九宫格</span></div>
+      <div class="step"><i>STEP 2</i><b>播种</b><span>同批播下，别掺别的作物（除了留一块种异形）</span></div>
+      <div class="step"><i>STEP 3</i><b>立刻施肥</b><span>精品提质肥，一生一次，播完就施</span></div>
+      <div class="step"><i>STEP 4</i><b>每天浇水</b><span>一次 4 格，别断，断了前功尽弃</span></div>
+      <div class="step"><i>STEP 5</i><b>等变异</b><span>约 3 天，运气好出巨大；留着别摘，冲金色</span></div>
+    </div>
+  </div>
+
+  <div class="tipbox" style="margin-bottom:16px;background:#FFFBEE;border-color:#EADFC0">
+    <b>一句话总结：</b>紫菜 = 精品肥 + 同种连片 + 天天浇水；金菜 = 紫菜别摘 + 再养一颗异形当邻居。
+  </div>
+</div>
+
+<button class="viewbtn" id="viewBtn">🌱 去种田</button>
 <button class="fish" id="fishBtn" title="摸鱼">🐟<b id="fishCount">0</b></button>
 <div class="pops" id="pops"></div>
 <script>
@@ -642,6 +810,31 @@ $("fishBtn").addEventListener("click",function(){
   p.style.right=(Math.random()*26-13)+"px";
   $("pops").appendChild(p);
   setTimeout(function(){p.remove();},1200);
+});
+
+// ===== 切屏：做菜 <-> 种田 =====
+var curView="cook";
+$("viewBtn").addEventListener("click",function(){
+  var next=curView==="cook"?"farm":"cook";
+  var wipe=$("wipe");
+  wipe.classList.remove("run");
+  void wipe.offsetWidth;
+  wipe.classList.add("run");
+  setTimeout(function(){
+    curView=next;
+    $("viewCook").style.display=next==="cook"?"block":"none";
+    $("viewFarm").style.display=next==="farm"?"block":"none";
+    document.body.classList.toggle("farm-mode",next==="farm");
+    var b=$("viewBtn");
+    b.textContent=next==="cook"?"🌱 去种田":"🍳 回做菜";
+    b.classList.toggle("cook",next==="farm");
+    window.scrollTo(0,0);
+    var el=next==="cook"?$("viewCook"):$("viewFarm");
+    el.classList.remove("enter");
+    void el.offsetWidth;
+    el.classList.add("enter");
+  },270);
+  setTimeout(function(){ wipe.classList.remove("run"); },700);
 });
 
 syncTotal();

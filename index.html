@@ -304,6 +304,15 @@ button.copy:active{background:#F7F2EA}
     </div>
 
     <div class="pane" id="paneGrid">
+      <div class="chips" id="gridCats" style="padding-bottom:8px">
+        <button class="chip small on" data-gc="all">全部</button>
+        <button class="chip small" data-gc="谷物">谷物</button>
+        <button class="chip small" data-gc="蔬菜">蔬菜</button>
+        <button class="chip small" data-gc="水果">水果</button>
+        <button class="chip small" data-gc="鱼">鱼</button>
+        <button class="chip small" data-gc="海鲜">海鲜</button>
+        <button class="chip small" data-gc="其他">其他</button>
+      </div>
       <div class="grid" id="ingGrid"></div>
       <div class="cart" id="cart"></div>
       <div style="text-align:right"><button class="clr" id="clrCart">清空已选</button></div>
@@ -483,7 +492,7 @@ $list.addEventListener("click",function(e){
 });
 
 // ===== 食材库（参考价） =====
-var ING=[
+var ING_BASE=[
 ["水稻",9,"谷物"],["稻米",9,"谷物"],["小麦",9,"谷物"],["玉米",9,"谷物"],
 ["番茄",10,"蔬菜"],["土豆",10,"蔬菜"],["黄瓜",10,"蔬菜"],["胡萝卜",10,"蔬菜"],
 ["卷心菜",12,"蔬菜"],["茄子",12,"蔬菜"],["辣椒",9,"蔬菜"],["大蒜",12,"蔬菜"],
@@ -495,6 +504,19 @@ var ING=[
 ["海胆",30,"海鲜"],["海鱼",25,"海鲜"],["淡水鱼",20,"海鲜"],["鱼",22,"海鲜"],["海鲜",20,"海鲜"],
 ["蛋",10,"其他"],["肉",10,"其他"],["奶",10,"其他"],["木材",5,"其他"],["树胶",20,"其他"]
 ];
+// 具体鱼种（价格来自公开鱼类图鉴）
+var FISH=[
+["红衫鱼",21,"鱼"],["金翅雀鲷",21,"鱼"],["银鲳",21,"鱼"],["沙丁鱼",19,"鱼"],
+["鲢鱼",18,"鱼"],["遮目鱼",21,"鱼"],["黄脚立",19,"鱼"],["蓝唐王鱼",57,"鱼"],
+["宅泥鱼",49,"鱼"],["黑带软棘鱼",40,"鱼"],["主刺盖鱼",48,"鱼"],["大黄鱼",49,"鱼"],
+["烛光鱼",57,"鱼"],["黄身海猪鱼",49,"鱼"],
+["箱鲀",49,"鱼"],["小丑鱼",47,"鱼"],["双带狐狸鱼",52,"鱼"],["鳕鱼",43,"鱼"],
+["赤缸",40,"鱼"],["云纹蛇鳝",34,"鱼"],["东星斑",36,"鱼"],["青衣鱼",256,"鱼"],
+["花尾燕虹",230,"鱼"],["月亮鱼",246,"鱼"],["美丽月蝶鱼",246,"鱼"],["皇帝星斑",211,"鱼"],
+["翻车鲀",182,"鱼"]
+];
+var ING=ING_BASE.concat(FISH);
+var gridCat="all";
 var mode="search", cart=[], manual=null;
 function $(id){return document.getElementById(id);}
 
@@ -530,10 +552,17 @@ function bindSlot(i){
 bindSlot(1);bindSlot(2);
 
 function buildGrid(){
-  $("ingGrid").innerHTML=ING.map(function(it){
+  var list=ING.filter(function(it){return gridCat==="all"||it[2]===gridCat;});
+  $("ingGrid").innerHTML=list.map(function(it){
     return '<button class="gbtn" data-n="'+it[0]+'" data-p="'+it[1]+'">'+it[0]+'<small>'+it[1]+'</small></button>';
   }).join("");
 }
+$("gridCats").addEventListener("click",function(e){
+  var b=e.target.closest(".chip");if(!b)return;
+  gridCat=b.dataset.gc;
+  Array.prototype.forEach.call(this.children,function(c){c.classList.toggle("on",c===b);});
+  buildGrid();
+});
 function addCart(n,p){
   for(var i=0;i<cart.length;i++){ if(cart[i].n===n){cart[i].q++;renderCart();return;} }
   cart.push({n:n,p:p,q:1});renderCart();

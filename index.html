@@ -222,6 +222,7 @@ button.copy:active{background:#F7F2EA}
 #wipe.flower .wipe-bg{background:linear-gradient(160deg,#FFE4F0,#F0B4D8 42%,#C79BE8)}
 #wipe.cook .wipe-bg{background:linear-gradient(160deg,#FFF1CF,#BFE6FF 50%,#FFD6E7)}
 #wipe.mystic .wipe-bg{background:linear-gradient(160deg,#4A2E78,#2A1A4A 45%,#0D0818)}
+#wipe.snow .wipe-bg{background:linear-gradient(160deg,#6FB8F0,#2E5C92 45%,#0A1424)}
 #wipe.run .wipe-bg{animation:wipeSweep .86s cubic-bezier(.55,0,.35,1) forwards}
 @keyframes wipeSweep{
   0%{clip-path:inset(0 0 100% 0)}
@@ -261,6 +262,7 @@ button.copy:active{background:#F7F2EA}
 #wipe .wipe-bg2{position:absolute;inset:0;clip-path:inset(0 0 100% 0);opacity:.55;
   background:linear-gradient(160deg,#FFFFFF,#EAFFF6 55%,#FFE6F2);mix-blend-mode:screen}
 #wipe.mystic .wipe-bg2{opacity:.4;background:linear-gradient(160deg,#C7A6FF,#8E6BE8 55%,#5B3FA0)}
+#wipe.snow .wipe-bg2{opacity:.45;background:linear-gradient(160deg,#EAF6FF,#BFE0FF 55%,#7FC4F5)}
 #wipe.run .wipe-bg2{animation:wipeSweep2 .92s cubic-bezier(.5,0,.4,1) forwards}
 @keyframes wipeSweep2{
   0%{clip-path:inset(0 0 100% 0)}
@@ -273,6 +275,7 @@ button.copy:active{background:#F7F2EA}
 #wipe .wipe-flash{position:absolute;inset:0;opacity:0;z-index:2;
   background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.95),rgba(255,255,255,0) 65%)}
 #wipe.mystic .wipe-flash{background:radial-gradient(circle at 50% 50%,rgba(214,180,255,.95),rgba(150,110,230,0) 68%)}
+#wipe.snow .wipe-flash{background:radial-gradient(circle at 50% 50%,rgba(235,248,255,.95),rgba(140,200,255,0) 68%)}
 #wipe.run .wipe-flash{animation:wipeFlash .86s ease-out forwards}
 @keyframes wipeFlash{
   0%,30%{opacity:0}
@@ -309,7 +312,7 @@ body.farm-mode .bgstars span{opacity:.22}
   cursor:pointer;transition:.15s}
 .hnav button:active{transform:scale(.97)}
 .hnav button.on{background:#fff;color:#3F6B5C;border-color:#fff;box-shadow:0 3px 12px rgba(110,100,90,.16)}
-.hnav button{font-size:11.5px;padding:9px 2px}
+.hnav button{font-size:10.5px;padding:9px 1px;letter-spacing:-.3px}
 /* ===== 异色专题 ===== */
 body.mystic-mode{background:#12101c}
 body.mystic-mode .bgstars span{color:#8E7BC8;opacity:.35}
@@ -341,6 +344,55 @@ body.mystic-mode .bgstars span{color:#8E7BC8;opacity:.35}
 .rankrow .hp{color:#D16A85;font-weight:800;font-size:12.5px}
 .rankrow.top{background:linear-gradient(135deg,#FFF6DC,#FFEFC2);border-color:#F2DFA8}
 .rankrow.top .no{background:#FFD36E;color:#7A5310}
+/* ===== 沐雪季 ===== */
+body.snow-mode{background:#0B1526}
+body.snow-mode .bgstars span{color:#BFE0FF;opacity:.5}
+.snow{background:transparent;color:#E8F1FF}
+.snow header{background:linear-gradient(155deg,#1E3A63,#0F2038 55%,#2A4A78);
+  box-shadow:0 10px 30px rgba(40,90,150,.4);border:1px solid rgba(160,210,255,.18);position:relative;overflow:hidden}
+.snow h1{color:#EAF4FF;text-shadow:0 0 18px rgba(140,200,255,.5)}
+.snow h1 .en{color:rgba(220,240,255,.45)}
+.snow .sub{color:rgba(214,232,255,.75)}
+.snow .stat{background:rgba(255,255,255,.08);border:1px solid rgba(160,210,255,.18)}
+.snow .stat b{color:#BFE0FF;text-shadow:0 0 10px rgba(140,200,255,.5)}
+.snow .stat span{color:rgba(200,222,250,.65)}
+.snow .hnav button{background:rgba(255,255,255,.08);border-color:rgba(160,210,255,.2);color:rgba(214,232,255,.72)}
+.snow .hnav button.on{background:linear-gradient(135deg,#8FD0FF,#5B9BE8);color:#fff;border-color:transparent;
+  box-shadow:0 4px 16px rgba(90,150,230,.5)}
+.snowflake-deco{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snowflake-deco span{position:absolute;color:#DCEFFF;opacity:.35;animation:sfFall linear infinite}
+@keyframes sfFall{0%{transform:translateY(-20px) rotate(0)}100%{transform:translateY(220px) rotate(180deg)}}
+.snow-sec{background:rgba(255,255,255,.055);border:1px solid rgba(150,200,255,.16);border-radius:20px;
+  padding:16px;margin-bottom:13px;box-shadow:0 6px 22px rgba(10,25,50,.4);position:relative;overflow:hidden}
+.snow-sec:before{content:"";position:absolute;top:-50px;right:-30px;width:170px;height:170px;
+  background:radial-gradient(circle,rgba(140,200,255,.2),transparent 70%);pointer-events:none}
+.snow-sec h3{margin:0 0 8px;font-size:15.5px;color:#CFE6FF;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+.snow-sec p{margin:6px 0 0;font-size:13px;color:rgba(216,232,250,.8);line-height:1.85}
+.snow-sec b{color:#EAF4FF}
+.snow-sec em{font-style:normal;color:#FFD98A}
+.friend{display:flex;gap:11px;align-items:flex-start;background:rgba(255,255,255,.06);border-radius:14px;
+  padding:12px;margin-top:9px;border-left:3px solid var(--fc,#8FD0FF)}
+.friend .av{width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:26px;background:radial-gradient(circle at 35% 30%,#EAF6FF,#9CC8F0);
+  box-shadow:0 0 16px rgba(150,200,255,.45)}
+.friend .info{flex:1}
+.friend .nm{font-size:14px;font-weight:800;color:#F2F8FF;display:flex;align-items:center;gap:7px}
+.friend .nm small{font-size:11px;color:rgba(190,215,245,.6);font-weight:600}
+.friend .ds{font-size:12.5px;color:rgba(210,228,248,.75);line-height:1.75;margin-top:3px}
+.friend .ds b{color:#FFE1A6}
+.snow-tl{position:relative;padding-left:20px;margin-top:10px}
+.snow-tl:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(#8FD0FF,rgba(143,208,255,.1))}
+.snow-tl div{position:relative;margin-bottom:11px;font-size:12.8px;color:rgba(216,232,250,.8);line-height:1.7}
+.snow-tl div:before{content:"";position:absolute;left:-18px;top:7px;width:8px;height:8px;border-radius:50%;
+  background:#8FD0FF;box-shadow:0 0 10px rgba(143,208,255,.9)}
+.snow-tl b{color:#EAF4FF}
+.fishgrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fishgrid span{font-size:12px;padding:5px 10px;border-radius:10px;background:rgba(140,200,255,.12);
+  color:#CFE6FF;border:1px solid rgba(150,200,255,.25)}
+.fishgrid span.rare{background:rgba(255,190,120,.14);color:#FFD9A0;border-color:rgba(255,190,120,.35)}
+.snowpic{border-radius:16px;overflow:hidden;margin-top:10px;border:1px solid rgba(150,200,255,.2)}
+.snowpic svg{display:block;width:100%;height:auto}
 .mys-sec{background:rgba(255,255,255,.045);border:1px solid rgba(170,140,240,.16);
   border-radius:20px;padding:16px 16px 14px;margin-bottom:13px;
   box-shadow:0 6px 22px rgba(20,10,40,.35);position:relative;overflow:hidden}
@@ -549,6 +601,7 @@ body.mystic-mode .bgstars span{color:#8E7BC8;opacity:.35}
     <button data-go="farm">🌱 种田</button>
     <button data-go="flower">🌸 种花</button>
     <button data-go="mystic">🔮 异色</button>
+    <button data-go="snow">❄️ 沐雪</button>
   </div>
 
     <div class="stats">
@@ -688,6 +741,7 @@ body.mystic-mode .bgstars span{color:#8E7BC8;opacity:.35}
       <button data-go="farm">🌱 种田</button>
       <button data-go="flower">🌸 种花</button>
       <button class="on" data-go="mystic">🔮 异色</button>
+      <button data-go="snow">❄️ 沐雪</button>
     </div>
     </div>
     <div class="stats">
@@ -810,6 +864,166 @@ body.mystic-mode .bgstars span{color:#8E7BC8;opacity:.35}
   </div>
 </div>
 
+<div class="wrap snow" id="viewSnow" style="display:none">
+  <header>
+    <div class="snowflake-deco">
+      <span style="left:8%;animation-duration:9s;font-size:11px">❄</span>
+      <span style="left:26%;animation-duration:12s;font-size:8px;animation-delay:2s">❅</span>
+      <span style="left:47%;animation-duration:10s;font-size:10px;animation-delay:4s">❆</span>
+      <span style="left:68%;animation-duration:14s;font-size:9px;animation-delay:1s">❄</span>
+      <span style="left:86%;animation-duration:11s;font-size:12px;animation-delay:3s">❅</span>
+    </div>
+    <h1>星布谷地 · 沐雪季<span class="en">SEASON OF SNOWFALL</span></h1>
+    <div class="sub">❄️ 冬日得闲时 · 去禾夏 H84 区看雪</div>
+    <div class="hnav">
+      <button data-go="cook">🍳 做菜</button>
+      <button data-go="farm">🌱 种田</button>
+      <button data-go="flower">🌸 种花</button>
+      <button data-go="mystic">🔮 异色</button>
+      <button class="on" data-go="snow">❄️ 沐雪</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>12/11</b><span>开季 · 持续 2 个月</span></div>
+      <div class="stat"><b>48</b><span>种限定生物</span></div>
+      <div class="stat"><b>3</b><span>位限定友邻</span></div>
+    </div>
+  </header>
+
+  <div class="snow-sec">
+    <h3>🗓 什么时候，在哪里</h3>
+    <div class="snowpic">
+      <svg viewBox="0 0 600 150" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0E2342"/><stop offset="60%" stop-color="#1B3A63"/><stop offset="100%" stop-color="#2C5588"/>
+          </linearGradient>
+          <linearGradient id="mnt" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#DCEBFF"/><stop offset="100%" stop-color="#8FB4DC"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="150" fill="url(#sky)"/>
+        <path d="M0 118 L80 62 L140 100 L210 48 L280 104 L350 58 L430 108 L500 72 L600 118 L600 150 L0 150 Z" fill="url(#mnt)" opacity=".92"/>
+        <path d="M0 132 L90 104 L170 126 L260 96 L350 128 L440 102 L540 130 L600 116 L600 150 L0 150 Z" fill="#EAF4FF" opacity=".75"/>
+        <circle cx="512" cy="34" r="17" fill="#FFF6DC" opacity=".9"/>
+        <circle cx="512" cy="34" r="26" fill="#FFF6DC" opacity=".15"/>
+        <text x="40" y="34" font-size="13" fill="#DCEFFF" opacity=".8">❄</text>
+        <text x="120" y="22" font-size="10" fill="#DCEFFF" opacity=".6">❅</text>
+        <text x="210" y="40" font-size="11" fill="#DCEFFF" opacity=".7">❆</text>
+        <text x="330" y="26" font-size="9" fill="#DCEFFF" opacity=".55">❄</text>
+        <text x="430" y="46" font-size="12" fill="#DCEFFF" opacity=".7">❅</text>
+      </svg>
+    </div>
+    <div class="snow-tl">
+      <div><b>12 月 11 日 06:00</b>（UTC+8）开季，持续到 <b>2027 年 2 月 22 日 05:59</b></div>
+      <div>地点：<b>沐雪季 · 禾夏 H84 区</b>星海；要先把「初次星海旅行」的前置引导做完</div>
+      <div>12 座限定星屿 + 14 颗旅行漂流星</div>
+      <div>剧情分上下篇，上篇从「温泉与暴风雪」开始，共 3 章，节奏很轻</div>
+    </div>
+  </div>
+
+  <div class="snow-sec">
+    <h3>👥 三位限定友邻（重点）</h3>
+    <p>这三位都能在星海偶遇，<b>亲密度升到 2 级并在赛季结束前邀请</b>，才能留在你的星球。错过就要等下一季。</p>
+
+    <div class="friend" style="--fc:#A9D8FF">
+      <div class="av">🕊️</div>
+      <div class="info">
+        <div class="nm">鹤玉 <small>Heyu</small></div>
+        <div class="ds">古风气质的<b>温泉旅店主人</b>，温泉剧情线的核心角色。<br>相遇星屿：Home of Yesteryear（往年之家）</div>
+      </div>
+    </div>
+
+    <div class="friend" style="--fc:#FFD3E8">
+      <div class="av">🐑</div>
+      <div class="info">
+        <div class="nm">绵朵莉 <small>Medowlyn</small></div>
+        <div class="ds">软萌小羊，<b>玩偶设计师</b>。她那边可以用<b>重复的创想卡换家具和玩偶</b>。<br>相遇星屿：Cloudslumber（云眠）</div>
+      </div>
+    </div>
+
+    <div class="friend" style="--fc:#FFCFA6">
+      <div class="av">🐺</div>
+      <div class="info">
+        <div class="nm">热贝尔 <small>?</small></div>
+        <div class="ds">小狼，能把<b>普通石料转化成鎏金石</b>——缺鎏金的优先找他。<br>相遇方式同样是星海偶遇。</div>
+      </div>
+    </div>
+
+    <p style="margin-top:12px">💡 邀请顺序建议：<b>先邀限定友邻，再邀常驻</b>。露卡树升级后是能住下所有友邻的，不用担心位置不够。</p>
+  </div>
+
+  <div class="snow-sec">
+    <h3>🐟 48 种限定生物</h3>
+    <p>沐雪季新增 <b>48 种生物</b>，收集度涨上去能领<b>万象礼券</b>，<b>集齐全部拿「万象之书」</b>。已知的鱼分成两批：</p>
+    <p style="margin-top:10px"><b>❄ 沐雪季 · 近海（12 种）</b></p>
+    <div class="fishgrid">
+      <span>角扳机鲀 21</span><span>老虎斑 26</span><span>帝王鲑 49</span><span class="rare">真多棘鳞鲀 51</span>
+      <span>半光密光鳃鱼 48</span><span>狮鲆 47</span><span>豹鲷 53</span><span>蓝斑条尾虹 49</span>
+      <span class="rare">黑斑条尾虹 247</span><span class="rare">孔雀鲆 216</span><span class="rare">黑鲔 286</span><span class="rare">金黄突额隆头鱼 250</span>
+    </div>
+    <p style="margin-top:12px"><b>❄ 沐雪季 · 河流（12 种）</b></p>
+    <div class="fishgrid">
+      <span>银鱼 21</span><span>淡红墨头鱼 26</span><span>薄荷炫彩灯鱼 58</span><span>伯氏妊丽鱼 48</span>
+      <span>雪丽旗鳉 45</span><span>带纹狗鱼 55</span><span>写鲤 48</span><span>黑鱼 52</span>
+      <span class="rare">银龙鱼 198</span><span class="rare">多鳞沙粒虹 225</span><span class="rare">白斑狗鱼 226</span><span class="rare">黑斑狗鱼 248</span>
+    </div>
+    <p style="margin-top:10px">后面的数字是参考售价（碎钱）。<b>橙色的几条是高价鱼</b>，一条顶十几条小鱼。</p>
+  </div>
+
+  <div class="snow-sec">
+    <h3>🌸 雪季限定花：冬侧金盏</h3>
+    <p>第 14 个花系里的 <b>Winter Adonis（冬侧金盏）</b> 只在沐雪季出现，基础三色是橙、红、白。</p>
+    <div class="dtable">
+      <table>
+        <tr><th>代</th><th>配方</th><th>结果</th></tr>
+        <tr><td>一代</td><td>橙 + 白</td><td>奶油白</td></tr>
+        <tr><td>一代</td><td>红 + 白</td><td>胭脂粉</td></tr>
+        <tr><td>二代</td><td>白 + 奶油白</td><td>天蓝</td></tr>
+        <tr><td>三代</td><td>白 + 天蓝</td><td><b>霜白（星辉）</b></td></tr>
+      </table>
+    </div>
+    <p>杂交规则和其他花一样：同花系、相邻（含斜角）、留一格空地、浇亲本的水、每天最多 10 株。</p>
+  </div>
+
+  <div class="snow-sec">
+    <h3>🫐 雪季特产：蓝莓</h3>
+    <p>蓝莓的种子只在<b>雪季小岛宝箱</b>里（禾夏 H84 区 · 莓果屿），商店不卖。所以想种蓝莓，必须去星海跑一趟。</p>
+    <p>蓝莓是 <b>2 天作物、能收 3 次</b>，属于水果类，做甜品和果汁会用到。</p>
+  </div>
+
+  <div class="snow-sec">
+    <h3>🧸 雪泉阿奇宝：每天记得领</h3>
+    <p>做<b>每日足迹</b>能拿到「雪泉阿奇宝」，送给友邻涨好感度，也能换：</p>
+    <div class="fishgrid">
+      <span>限定服装</span><span>动作</span><span>家具</span><span>露卡果实</span>
+    </div>
+    <p style="margin-top:10px">⚠️ 想把三位限定友邻留下来，<b>亲密度一定要在赛季结束前刷到 2 级</b>——2 月 22 日之后就没机会了。</p>
+  </div>
+
+  <div class="snow-sec">
+    <h3>🎫 季卡与万象礼券</h3>
+    <p>沐雪季有 <b>Travel Pass（季卡）</b>，一部分限定服装、动作和家具要买季卡才能解锁兑换。收集度提升给的<b>万象礼券</b>是免费的那条线，两者不冲突。</p>
+    <p>集齐 48 种生物拿到<b>万象之书</b>，是这一季最硬的收集目标。</p>
+  </div>
+
+  <div class="snow-sec">
+    <h3>✅ 开季前准备清单</h3>
+    <ul class="mys-list" style="padding-left:18px">
+      <li>把<b>初次星海旅行</b>的前置引导做完，不然进不去 H84 区</li>
+      <li>清一下露卡树的居住位，<b>先留给限定友邻</b></li>
+      <li>准备<b>温泉券</b>——剧情从「温泉与暴风雪」开始</li>
+      <li>钓具、赶海工具带上，48 种生物都要靠它们</li>
+      <li>每天上线领雪泉阿奇宝，别断</li>
+    </ul>
+  </div>
+
+  <div class="author">
+    <img class="qrimg" alt="小红书二维码">
+    <p>作者 <b>fofo</b></p>
+    <p>扫码找我，有想要的功能直接说</p>
+  </div>
+</div>
+
 <div id="wipe">
   <div class="wipe-bg"></div>
   <div class="wipe-bg2"></div>
@@ -831,6 +1045,7 @@ body.mystic-mode .bgstars span{color:#8E7BC8;opacity:.35}
     <button class="on" data-go="farm">🌱 种田</button>
     <button data-go="flower">🌸 种花</button>
     <button data-go="mystic">🔮 异色</button>
+    <button data-go="snow">❄️ 沐雪</button>
   </div>
 
     <div class="stats">
@@ -1049,6 +1264,7 @@ body.mystic-mode .bgstars span{color:#8E7BC8;opacity:.35}
     <button data-go="farm">🌱 种田</button>
     <button class="on" data-go="flower">🌸 种花</button>
     <button data-go="mystic">🔮 异色</button>
+    <button data-go="snow">❄️ 沐雪</button>
   </div>
 
     <div class="stats">
@@ -1531,6 +1747,7 @@ var WIPE_THEME={
   farm:{cls:"farm", icon:"🌱", label:"种田手册", parts:["🌿","🍃","🌾","✨"]},
   flower:{cls:"flower", icon:"🌸", label:"种花手册", parts:["🌸","🌷","💮","✨"]},
   mystic:{cls:"mystic", icon:"🔮", label:"异色专题", parts:["✦","✧","✴","☾"]},
+  snow:{cls:"snow", icon:"❄️", label:"沐雪季", parts:["❄","❅","❆","✻"]},
   cook:{cls:"cook", icon:"🍳", label:"菜谱图鉴", parts:["✦","✧","★","🍃"]}
 };
 function playWipe(next){
@@ -1561,12 +1778,14 @@ function goView(next){
     $("viewFarm").style.display=next==="farm"?"block":"none";
     $("viewFlower").style.display=next==="flower"?"block":"none";
     $("viewMystic").style.display=next==="mystic"?"block":"none";
-    document.body.classList.toggle("farm-mode",next!=="cook"&&next!=="mystic");
+    $("viewSnow").style.display=next==="snow"?"block":"none";
+    document.body.classList.toggle("farm-mode",next==="farm"||next==="flower");
     document.body.classList.toggle("mystic-mode",next==="mystic");
+    document.body.classList.toggle("snow-mode",next==="snow");
     var nb=document.querySelectorAll(".hnav button");
     for(var q=0;q<nb.length;q++){ nb[q].classList.toggle("on", nb[q].dataset.go===next); }
     window.scrollTo(0,0);
-    var el=next==="cook"?$("viewCook"):(next==="farm"?$("viewFarm"):(next==="flower"?$("viewFlower"):$("viewMystic")));
+    var el=next==="cook"?$("viewCook"):(next==="farm"?$("viewFarm"):(next==="flower"?$("viewFlower"):(next==="mystic"?$("viewMystic"):$("viewSnow"))));
     el.classList.remove("enter");
     void el.offsetWidth;
     el.classList.add("enter");

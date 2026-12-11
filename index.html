@@ -366,6 +366,25 @@ body.snow-mode .bgstars span{color:#BFE0FF;opacity:.5}
   padding:16px;margin-bottom:13px;box-shadow:0 6px 22px rgba(10,25,50,.4);position:relative;overflow:hidden}
 .snow-sec:before{content:"";position:absolute;top:-50px;right:-30px;width:170px;height:170px;
   background:radial-gradient(circle,rgba(140,200,255,.2),transparent 70%);pointer-events:none}
+.snow .gbtn{background:rgba(255,255,255,.08);border-color:rgba(150,200,255,.25);color:#CFE6FF}
+.snow .gbtn:hover{background:rgba(140,200,255,.18);border-color:rgba(160,210,255,.5)}
+.snow .gbtn small{color:rgba(170,205,240,.7)}
+.snow .totalrow{border-top-color:rgba(150,200,255,.2)}
+.snow .totalrow input{background:rgba(255,255,255,.1);border-color:rgba(150,200,255,.35);color:#EAF4FF}
+.snow .calc-cell{background:rgba(255,255,255,.06)}
+.snow .calc-cell b{color:#CFE6FF}
+.snow .calc-cell span{color:rgba(200,220,245,.6)}
+.snow .calc-cell.hi b{color:#FFD98A}
+.snow .cname{background:rgba(140,200,255,.16);color:#CFE6FF;border-color:rgba(150,200,255,.35)}
+.snow .cname:hover{background:rgba(255,140,170,.2);color:#FFD6E7;border-color:rgba(255,160,190,.4)}
+.snow .mk{background:rgba(255,255,255,.05);border-color:rgba(150,200,255,.18)}
+.snow .mk-n{color:#EAF4FF}
+.snow .mk-c{color:rgba(200,220,245,.7)}
+.snow .mk-c b{color:#FFD98A}
+.snow .best{background:rgba(140,200,255,.14);border-color:rgba(150,200,255,.3);color:#DCEFFF}
+.snow .best b{color:#FFE6A8}
+.snow .mkg-h{color:rgba(190,215,245,.65)}
+.snow .clr{color:rgba(190,215,245,.7)}
 .snow-sec h3{margin:0 0 8px;font-size:15.5px;color:#CFE6FF;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
 .snow-sec p{margin:6px 0 0;font-size:13px;color:rgba(216,232,250,.8);line-height:1.85}
 .snow-sec b{color:#EAF4FF}
@@ -747,6 +766,29 @@ body.snow-mode .bgstars span{color:#BFE0FF;opacity:.5}
     👀 累计 <b id="visitPV">—</b> 次浏览 · <b id="visitUV">—</b> 位访客
   </div>
 
+  <div class="snow-sec" id="snowCalcSec">
+    <h3>🧮 沐雪季限定 · 食材计算器</h3>
+    <p>只列<b>雪季食材</b>。点食材进篮子，自动算总价、四档售价，以及这套材料能做哪些菜。</p>
+    <div class="grid" id="snowGrid" style="max-height:210px"></div>
+    <div class="cart" id="snowCart"></div>
+    <div style="text-align:right"><button class="clr" id="snowClr">清空</button></div>
+    <div class="totalrow">
+      <span style="font-size:13px;color:rgba(200,220,245,.7)">食材总价</span>
+      <input id="snowCost" type="number" min="0" step="1" value="0" inputmode="numeric">
+      <span style="font-size:13px;color:rgba(200,220,245,.7)">碎钱</span>
+    </div>
+    <div class="calc-out">
+      <div class="calc-cell"><b id="snowP1">0</b><span>1 级</span></div>
+      <div class="calc-cell"><b id="snowP2">0</b><span>2 级</span></div>
+      <div class="calc-cell hi"><b id="snowP3">0</b><span>3 级</span></div>
+      <div class="calc-cell hi"><b id="snowP4">0</b><span>完美</span></div>
+    </div>
+    <div class="canmake">
+      <h4 id="snowMakeTitle" style="color:#CFE6FF">✅ 先选几样雪季食材</h4>
+      <div id="snowMakeList"></div>
+    </div>
+  </div>
+
   <div class="author">
     <img class="qrimg" alt="小红书二维码">
     <p>作者 <b>fofo</b></p>
@@ -876,6 +918,29 @@ body.snow-mode .bgstars span{color:#BFE0FF;opacity:.5}
     <div class="mys-card" style="--mc:#7E5FD0">
       <div class="t">异色花跟果王有关系吗？</div>
       <div class="d">没有，两套系统。花靠杂交出颜色，作物靠布局出形态，别混在一起想。</div>
+    </div>
+  </div>
+
+  <div class="snow-sec" id="snowCalcSec">
+    <h3>🧮 沐雪季限定 · 食材计算器</h3>
+    <p>只列<b>雪季食材</b>。点食材进篮子，自动算总价、四档售价，以及这套材料能做哪些菜。</p>
+    <div class="grid" id="snowGrid" style="max-height:210px"></div>
+    <div class="cart" id="snowCart"></div>
+    <div style="text-align:right"><button class="clr" id="snowClr">清空</button></div>
+    <div class="totalrow">
+      <span style="font-size:13px;color:rgba(200,220,245,.7)">食材总价</span>
+      <input id="snowCost" type="number" min="0" step="1" value="0" inputmode="numeric">
+      <span style="font-size:13px;color:rgba(200,220,245,.7)">碎钱</span>
+    </div>
+    <div class="calc-out">
+      <div class="calc-cell"><b id="snowP1">0</b><span>1 级</span></div>
+      <div class="calc-cell"><b id="snowP2">0</b><span>2 级</span></div>
+      <div class="calc-cell hi"><b id="snowP3">0</b><span>3 级</span></div>
+      <div class="calc-cell hi"><b id="snowP4">0</b><span>完美</span></div>
+    </div>
+    <div class="canmake">
+      <h4 id="snowMakeTitle" style="color:#CFE6FF">✅ 先选几样雪季食材</h4>
+      <div id="snowMakeList"></div>
     </div>
   </div>
 
@@ -1037,6 +1102,29 @@ body.snow-mode .bgstars span{color:#BFE0FF;opacity:.5}
       <li>钓具、赶海工具带上，48 种生物都要靠它们</li>
       <li>每天上线领雪泉阿奇宝，别断</li>
     </ul>
+  </div>
+
+  <div class="snow-sec" id="snowCalcSec">
+    <h3>🧮 沐雪季限定 · 食材计算器</h3>
+    <p>只列<b>雪季食材</b>。点食材进篮子，自动算总价、四档售价，以及这套材料能做哪些菜。</p>
+    <div class="grid" id="snowGrid" style="max-height:210px"></div>
+    <div class="cart" id="snowCart"></div>
+    <div style="text-align:right"><button class="clr" id="snowClr">清空</button></div>
+    <div class="totalrow">
+      <span style="font-size:13px;color:rgba(200,220,245,.7)">食材总价</span>
+      <input id="snowCost" type="number" min="0" step="1" value="0" inputmode="numeric">
+      <span style="font-size:13px;color:rgba(200,220,245,.7)">碎钱</span>
+    </div>
+    <div class="calc-out">
+      <div class="calc-cell"><b id="snowP1">0</b><span>1 级</span></div>
+      <div class="calc-cell"><b id="snowP2">0</b><span>2 级</span></div>
+      <div class="calc-cell hi"><b id="snowP3">0</b><span>3 级</span></div>
+      <div class="calc-cell hi"><b id="snowP4">0</b><span>完美</span></div>
+    </div>
+    <div class="canmake">
+      <h4 id="snowMakeTitle" style="color:#CFE6FF">✅ 先选几样雪季食材</h4>
+      <div id="snowMakeList"></div>
+    </div>
   </div>
 
   <div class="author">
@@ -1270,6 +1358,29 @@ body.snow-mode .bgstars span{color:#BFE0FF;opacity:.5}
     <b>一句话总结：</b>紫菜 = 精品肥 + 同种连片 + 天天浇水；金菜 = 紫菜别摘 + 再养一颗异形当邻居。
   </div>
 
+  <div class="snow-sec" id="snowCalcSec">
+    <h3>🧮 沐雪季限定 · 食材计算器</h3>
+    <p>只列<b>雪季食材</b>。点食材进篮子，自动算总价、四档售价，以及这套材料能做哪些菜。</p>
+    <div class="grid" id="snowGrid" style="max-height:210px"></div>
+    <div class="cart" id="snowCart"></div>
+    <div style="text-align:right"><button class="clr" id="snowClr">清空</button></div>
+    <div class="totalrow">
+      <span style="font-size:13px;color:rgba(200,220,245,.7)">食材总价</span>
+      <input id="snowCost" type="number" min="0" step="1" value="0" inputmode="numeric">
+      <span style="font-size:13px;color:rgba(200,220,245,.7)">碎钱</span>
+    </div>
+    <div class="calc-out">
+      <div class="calc-cell"><b id="snowP1">0</b><span>1 级</span></div>
+      <div class="calc-cell"><b id="snowP2">0</b><span>2 级</span></div>
+      <div class="calc-cell hi"><b id="snowP3">0</b><span>3 级</span></div>
+      <div class="calc-cell hi"><b id="snowP4">0</b><span>完美</span></div>
+    </div>
+    <div class="canmake">
+      <h4 id="snowMakeTitle" style="color:#CFE6FF">✅ 先选几样雪季食材</h4>
+      <div id="snowMakeList"></div>
+    </div>
+  </div>
+
   <div class="author">
     <img class="qrimg" alt="小红书二维码">
     <p>作者 <b>fofo</b></p>
@@ -1371,6 +1482,29 @@ body.snow-mode .bgstars span{color:#BFE0FF;opacity:.5}
     <div class="tipbox" style="margin-top:8px"><b>能跨花系配吗？</b><br>不能。百合只能配百合，跨系不会出东西。</div>
     <div class="tipbox" style="margin-top:8px"><b>一天最多几株？</b><br>10 株。到上限后当天不再出新花，浇水也没用。</div>
     <div class="tipbox" style="margin-top:8px"><b>花有什么用？</b><br>送邻居、染发沙龙、做手工；稀有和星辉花也能当贵重礼物。</div>
+  </div>
+
+  <div class="snow-sec" id="snowCalcSec">
+    <h3>🧮 沐雪季限定 · 食材计算器</h3>
+    <p>只列<b>雪季食材</b>。点食材进篮子，自动算总价、四档售价，以及这套材料能做哪些菜。</p>
+    <div class="grid" id="snowGrid" style="max-height:210px"></div>
+    <div class="cart" id="snowCart"></div>
+    <div style="text-align:right"><button class="clr" id="snowClr">清空</button></div>
+    <div class="totalrow">
+      <span style="font-size:13px;color:rgba(200,220,245,.7)">食材总价</span>
+      <input id="snowCost" type="number" min="0" step="1" value="0" inputmode="numeric">
+      <span style="font-size:13px;color:rgba(200,220,245,.7)">碎钱</span>
+    </div>
+    <div class="calc-out">
+      <div class="calc-cell"><b id="snowP1">0</b><span>1 级</span></div>
+      <div class="calc-cell"><b id="snowP2">0</b><span>2 级</span></div>
+      <div class="calc-cell hi"><b id="snowP3">0</b><span>3 级</span></div>
+      <div class="calc-cell hi"><b id="snowP4">0</b><span>完美</span></div>
+    </div>
+    <div class="canmake">
+      <h4 id="snowMakeTitle" style="color:#CFE6FF">✅ 先选几样雪季食材</h4>
+      <div id="snowMakeList"></div>
+    </div>
   </div>
 
   <div class="author">
@@ -1813,6 +1947,86 @@ function goView(next){
     el.classList.add("enter");
   },340);
 }
+// ===== 沐雪季限定计算器 =====
+var SNOW_NAMES=["蓝莓","银鱼","淡红墨头鱼","薄荷炫彩灯鱼","伯氏妊丽鱼","雪丽旗鳉",
+"带纹狗鱼","写鲤","黑鱼","银龙鱼","多鳞沙粒虹","白斑狗鱼","黑斑狗鱼",
+"角扳机鲀","老虎斑","帝王鲑","真多棘鳞鲀","半光密光鳃鱼","狮鲆","豹鲷",
+"蓝斑条尾虹","黑斑条尾虹","孔雀鲆","黑鲔","金黄突额隆头鱼"];
+var snowCart=[];
+function snowTotal(){ return snowCart.reduce(function(a,c){return a+c.p;},0); }
+function snowSync(){
+  var v=snowTotal();
+  $("snowCost").value=v;
+  $("snowP1").textContent=Math.round(v);
+  $("snowP2").textContent=Math.round(v*1.1);
+  $("snowP3").textContent=Math.round(v*1.15);
+  $("snowP4").textContent=Math.round(v*1.2);
+}
+function snowRender(){
+  $("snowGrid").innerHTML=SNOW_NAMES.map(function(nm){
+    var it=findIng(nm);
+    if(!it) return "";
+    return '<button class="gbtn" data-sn="'+nm+'">'+nm+'<small>'+it[1]+'</small></button>';
+  }).join("");
+  $("snowCart").innerHTML=snowCart.map(function(c,i){
+    return '<span class="cname" data-si="'+i+'">'+c.n+' · '+c.p+'</span>';
+  }).join("");
+  snowSync();
+  snowMake();
+}
+function snowMake(){
+  var set={};
+  snowCart.forEach(function(c){ set[c.n]=1; });
+  var names=Object.keys(set);
+  if(!names.length){
+    $("snowMakeTitle").textContent="✅ 先选几样雪季食材";
+    $("snowMakeList").innerHTML='<p class="desc" style="margin:6px 0 0">点上面的雪季食材，凑齐一道菜就会出现在这里。</p>';
+    return;
+  }
+  var cats=cartCats(set);
+  var list=DATA.filter(function(d){
+    for(var i=0;i<d.m.length;i++){ if(!satisfied(d.m[i], set, cats)) return false; }
+    return true;
+  }).map(function(d){ return {t:d.t, cost:dishCost(d)}; })
+    .sort(function(a,b){ return b.cost-a.cost; });
+  if(!list.length){
+    $("snowMakeTitle").textContent="✅ 这套雪季材料还做不了菜";
+    $("snowMakeList").innerHTML='<p class="desc" style="margin:6px 0 0">再加几样试试。</p>';
+    return;
+  }
+  var best=list[0];
+  var bp=Math.round(best.cost*1.2);
+  var html='<div class="best">💡 最赚钱：<b>'+best.t+'</b> · 完美 <b>'+bp+'</b> 碎钱（净赚 '+(bp-Math.round(best.cost))+'）</div>';
+  html+=list.slice(0,15).map(function(d){
+    return '<div class="mk"><span class="mk-n">'+d.t+'</span>'
+      +'<span class="mk-c">'+Math.round(d.cost)+' → <b>'+Math.round(d.cost*1.2)+'</b> 碎钱</span></div>';
+  }).join("");
+  $("snowMakeTitle").textContent="✅ 能做 "+list.length+" 道菜";
+  $("snowMakeList").innerHTML=html;
+}
+if(document.getElementById("snowGrid")){
+  snowRender();
+  $("snowGrid").addEventListener("click",function(e){
+    var b=e.target.closest(".gbtn"); if(!b)return;
+    var nm=b.getAttribute("data-sn");
+    for(var i=0;i<snowCart.length;i++){ if(snowCart[i].n===nm) return; }
+    var it=findIng(nm); if(!it) return;
+    snowCart.push({n:nm,p:it[1]}); snowRender();
+  });
+  $("snowCart").addEventListener("click",function(e){
+    var c=e.target.closest(".cname"); if(!c)return;
+    snowCart.splice(+c.getAttribute("data-si"),1); snowRender();
+  });
+  $("snowClr").addEventListener("click",function(){ snowCart=[]; snowRender(); });
+  $("snowCost").addEventListener("input",function(){
+    var v=parseFloat(this.value)||0;
+    $("snowP1").textContent=Math.round(v);
+    $("snowP2").textContent=Math.round(v*1.1);
+    $("snowP3").textContent=Math.round(v*1.15);
+    $("snowP4").textContent=Math.round(v*1.2);
+  });
+}
+
 var navAll=document.querySelectorAll(".hnav button");
 for(var ni=0;ni<navAll.length;ni++){
   navAll[ni].addEventListener("click",function(){

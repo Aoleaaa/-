@@ -766,29 +766,6 @@ body.snow-mode .bgstars span{color:#BFE0FF;opacity:.5}
     👀 累计 <b id="visitPV">—</b> 次浏览 · <b id="visitUV">—</b> 位访客
   </div>
 
-  <div class="snow-sec" id="snowCalcSec">
-    <h3>🧮 沐雪季限定 · 食材计算器</h3>
-    <p>只列<b>雪季食材</b>。点食材进篮子，自动算总价、四档售价，以及这套材料能做哪些菜。</p>
-    <div class="grid" id="snowGrid" style="max-height:210px"></div>
-    <div class="cart" id="snowCart"></div>
-    <div style="text-align:right"><button class="clr" id="snowClr">清空</button></div>
-    <div class="totalrow">
-      <span style="font-size:13px;color:rgba(200,220,245,.7)">食材总价</span>
-      <input id="snowCost" type="number" min="0" step="1" value="0" inputmode="numeric">
-      <span style="font-size:13px;color:rgba(200,220,245,.7)">碎钱</span>
-    </div>
-    <div class="calc-out">
-      <div class="calc-cell"><b id="snowP1">0</b><span>1 级</span></div>
-      <div class="calc-cell"><b id="snowP2">0</b><span>2 级</span></div>
-      <div class="calc-cell hi"><b id="snowP3">0</b><span>3 级</span></div>
-      <div class="calc-cell hi"><b id="snowP4">0</b><span>完美</span></div>
-    </div>
-    <div class="canmake">
-      <h4 id="snowMakeTitle" style="color:#CFE6FF">✅ 先选几样雪季食材</h4>
-      <div id="snowMakeList"></div>
-    </div>
-  </div>
-
   <div class="author">
     <img class="qrimg" alt="小红书二维码">
     <p>作者 <b>fofo</b></p>
@@ -918,29 +895,6 @@ body.snow-mode .bgstars span{color:#BFE0FF;opacity:.5}
     <div class="mys-card" style="--mc:#7E5FD0">
       <div class="t">异色花跟果王有关系吗？</div>
       <div class="d">没有，两套系统。花靠杂交出颜色，作物靠布局出形态，别混在一起想。</div>
-    </div>
-  </div>
-
-  <div class="snow-sec" id="snowCalcSec">
-    <h3>🧮 沐雪季限定 · 食材计算器</h3>
-    <p>只列<b>雪季食材</b>。点食材进篮子，自动算总价、四档售价，以及这套材料能做哪些菜。</p>
-    <div class="grid" id="snowGrid" style="max-height:210px"></div>
-    <div class="cart" id="snowCart"></div>
-    <div style="text-align:right"><button class="clr" id="snowClr">清空</button></div>
-    <div class="totalrow">
-      <span style="font-size:13px;color:rgba(200,220,245,.7)">食材总价</span>
-      <input id="snowCost" type="number" min="0" step="1" value="0" inputmode="numeric">
-      <span style="font-size:13px;color:rgba(200,220,245,.7)">碎钱</span>
-    </div>
-    <div class="calc-out">
-      <div class="calc-cell"><b id="snowP1">0</b><span>1 级</span></div>
-      <div class="calc-cell"><b id="snowP2">0</b><span>2 级</span></div>
-      <div class="calc-cell hi"><b id="snowP3">0</b><span>3 级</span></div>
-      <div class="calc-cell hi"><b id="snowP4">0</b><span>完美</span></div>
-    </div>
-    <div class="canmake">
-      <h4 id="snowMakeTitle" style="color:#CFE6FF">✅ 先选几样雪季食材</h4>
-      <div id="snowMakeList"></div>
     </div>
   </div>
 
@@ -1102,6 +1056,75 @@ body.snow-mode .bgstars span{color:#BFE0FF;opacity:.5}
       <li>钓具、赶海工具带上，48 种生物都要靠它们</li>
       <li>每天上线领雪泉阿奇宝，别断</li>
     </ul>
+  </div>
+
+  <div class="snow-sec">
+    <h3>🗺 12 座雪季星屿</h3>
+    <p>禾夏 H84 区有 <b>12 座限定星屿</b>，外加 <b>14 颗旅行漂流星</b>。星屿对应特产不一样：</p>
+    <div class="fishgrid">
+      <span>夜栀之屿</span><span>竹音流水之屿</span><span>流水湖心之屿</span><span>风车小港之屿</span>
+      <span>游园之屿</span><span>莓果之屿 🫐</span><span>矿山之屿</span><span>镜泊之屿</span>
+      <span>夜泊之屿</span><span>夜影蜓风之屿</span><span>桥栈迷踪露屿</span><span>峡湾之屿</span>
+    </div>
+    <p style="margin-top:10px">💡 <b>莓果之屿</b>是蓝莓种子的产地，要种蓝莓就去这；<b>矿山之屿</b>适合刷矿石。</p>
+  </div>
+
+  <div class="snow-sec">
+    <h3>📅 赛季节奏怎么安排</h3>
+    <div class="snow-tl">
+      <div><b>第 1 周</b>：做完前置引导进 H84，先把三位友邻各遇到一次</div>
+      <div><b>第 2–3 周</b>：每天送雪泉阿奇宝，把好感刷到 <b>2 级</b>——这是能留下他们的硬门槛</div>
+      <div><b>之后</b>：专心收 48 种生物，攒万象礼券</div>
+      <div><b>最后两周</b>：查漏补缺，确认限定友邻已经邀请入住</div>
+    </div>
+  </div>
+
+  <div class="snow-sec">
+    <h3>🧣 雪季限定能拿到什么</h3>
+    <div class="fishgrid">
+      <span>限定服装</span><span>限定动作</span><span>限定家具</span><span>露卡果实</span>
+      <span>万象之书</span><span>季卡专属外观</span>
+    </div>
+    <p style="margin-top:10px">前几样靠<b>雪泉阿奇宝</b>和收集度兑换；<b>万象之书</b>要集齐 48 种生物；季卡那条线是单独的外观奖励，不买也能拿免费部分。</p>
+  </div>
+
+  <div class="snow-sec">
+    <h3>💰 雪季赚钱：高价鱼一览</h3>
+    <p>雪季的鱼普遍比常驻鱼贵，这几条是最值钱的：</p>
+    <div class="fishgrid">
+      <span class="rare">黑鲔 286</span><span class="rare">金黄突额隆头鱼 250</span><span class="rare">黑斑狗鱼 248</span>
+      <span class="rare">黑斑条尾虹 247</span><span class="rare">白斑狗鱼 226</span><span class="rare">多鳞沙粒虹 225</span>
+      <span class="rare">孔雀鲆 216</span><span class="rare">银龙鱼 198</span>
+    </div>
+    <p style="margin-top:10px">一条黑鲔顶十几条小鱼。钓到先别急着卖，看看当天菜市有没有加成，差价能到一倍。</p>
+  </div>
+
+  <div class="snow-sec">
+    <h3>❓ 雪季常见问题</h3>
+    <div class="friend" style="--fc:#8FD0FF">
+      <div class="info">
+        <div class="nm">赛季结束后限定友邻会走吗？</div>
+        <div class="ds">只要在 <b>2 月 22 日</b>前把亲密度刷到 <b>2 级并邀请入住</b>，就能留下来；没邀请的到期就没了。</div>
+      </div>
+    </div>
+    <div class="friend" style="--fc:#8FD0FF">
+      <div class="info">
+        <div class="nm">雪季的鱼和作物能带回自己星球吗？</div>
+        <div class="ds">能。限定星球特产的作物、生物都能带回去收藏，蓝莓这种还能继续种。</div>
+      </div>
+    </div>
+    <div class="friend" style="--fc:#8FD0FF">
+      <div class="info">
+        <div class="nm">不买季卡会缺什么？</div>
+        <div class="ds">缺一部分<b>限定服装、动作、家具</b>的兑换资格。收集线（万象礼券、万象之书）是免费的，不受影响。</div>
+      </div>
+    </div>
+    <div class="friend" style="--fc:#8FD0FF">
+      <div class="info">
+        <div class="nm">48 种生物一定要全收吗？</div>
+        <div class="ds">想拿<b>万象之书</b>就必须全收。只想要衣服家具的话，收到一半也能换不少东西。</div>
+      </div>
+    </div>
   </div>
 
   <div class="snow-sec" id="snowCalcSec">
@@ -1358,29 +1381,6 @@ body.snow-mode .bgstars span{color:#BFE0FF;opacity:.5}
     <b>一句话总结：</b>紫菜 = 精品肥 + 同种连片 + 天天浇水；金菜 = 紫菜别摘 + 再养一颗异形当邻居。
   </div>
 
-  <div class="snow-sec" id="snowCalcSec">
-    <h3>🧮 沐雪季限定 · 食材计算器</h3>
-    <p>只列<b>雪季食材</b>。点食材进篮子，自动算总价、四档售价，以及这套材料能做哪些菜。</p>
-    <div class="grid" id="snowGrid" style="max-height:210px"></div>
-    <div class="cart" id="snowCart"></div>
-    <div style="text-align:right"><button class="clr" id="snowClr">清空</button></div>
-    <div class="totalrow">
-      <span style="font-size:13px;color:rgba(200,220,245,.7)">食材总价</span>
-      <input id="snowCost" type="number" min="0" step="1" value="0" inputmode="numeric">
-      <span style="font-size:13px;color:rgba(200,220,245,.7)">碎钱</span>
-    </div>
-    <div class="calc-out">
-      <div class="calc-cell"><b id="snowP1">0</b><span>1 级</span></div>
-      <div class="calc-cell"><b id="snowP2">0</b><span>2 级</span></div>
-      <div class="calc-cell hi"><b id="snowP3">0</b><span>3 级</span></div>
-      <div class="calc-cell hi"><b id="snowP4">0</b><span>完美</span></div>
-    </div>
-    <div class="canmake">
-      <h4 id="snowMakeTitle" style="color:#CFE6FF">✅ 先选几样雪季食材</h4>
-      <div id="snowMakeList"></div>
-    </div>
-  </div>
-
   <div class="author">
     <img class="qrimg" alt="小红书二维码">
     <p>作者 <b>fofo</b></p>
@@ -1482,29 +1482,6 @@ body.snow-mode .bgstars span{color:#BFE0FF;opacity:.5}
     <div class="tipbox" style="margin-top:8px"><b>能跨花系配吗？</b><br>不能。百合只能配百合，跨系不会出东西。</div>
     <div class="tipbox" style="margin-top:8px"><b>一天最多几株？</b><br>10 株。到上限后当天不再出新花，浇水也没用。</div>
     <div class="tipbox" style="margin-top:8px"><b>花有什么用？</b><br>送邻居、染发沙龙、做手工；稀有和星辉花也能当贵重礼物。</div>
-  </div>
-
-  <div class="snow-sec" id="snowCalcSec">
-    <h3>🧮 沐雪季限定 · 食材计算器</h3>
-    <p>只列<b>雪季食材</b>。点食材进篮子，自动算总价、四档售价，以及这套材料能做哪些菜。</p>
-    <div class="grid" id="snowGrid" style="max-height:210px"></div>
-    <div class="cart" id="snowCart"></div>
-    <div style="text-align:right"><button class="clr" id="snowClr">清空</button></div>
-    <div class="totalrow">
-      <span style="font-size:13px;color:rgba(200,220,245,.7)">食材总价</span>
-      <input id="snowCost" type="number" min="0" step="1" value="0" inputmode="numeric">
-      <span style="font-size:13px;color:rgba(200,220,245,.7)">碎钱</span>
-    </div>
-    <div class="calc-out">
-      <div class="calc-cell"><b id="snowP1">0</b><span>1 级</span></div>
-      <div class="calc-cell"><b id="snowP2">0</b><span>2 级</span></div>
-      <div class="calc-cell hi"><b id="snowP3">0</b><span>3 级</span></div>
-      <div class="calc-cell hi"><b id="snowP4">0</b><span>完美</span></div>
-    </div>
-    <div class="canmake">
-      <h4 id="snowMakeTitle" style="color:#CFE6FF">✅ 先选几样雪季食材</h4>
-      <div id="snowMakeList"></div>
-    </div>
   </div>
 
   <div class="author">

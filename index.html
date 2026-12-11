@@ -507,6 +507,26 @@ body.snow-mode .bgstars span{color:#BFE0FF;opacity:.5}
   background:#FBE3F0;color:#C25A98;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .step2 span{font-size:12.5px;color:#6A637A;line-height:1.7}
 .step2 b{color:#4A4458}
+/* 开屏 · 沐雪季限定 */
+.sp-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sp-snow i{position:absolute;top:-14px;color:#fff;opacity:0;font-style:normal;
+  animation:spSnow linear infinite;text-shadow:0 0 8px rgba(200,230,255,.9)}
+@keyframes spSnow{
+  0%{opacity:0;transform:translateY(-10px) rotate(0)}
+  15%{opacity:.9}
+  100%{opacity:0;transform:translateY(105vh) rotate(320deg)}
+}
+.sp-limited{
+  margin-top:16px;padding:7px 16px;border-radius:999px;
+  background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(220,240,255,.7));
+  border:1.5px solid rgba(140,200,255,.7);
+  color:#3C6E9E;font-size:12px;font-weight:800;letter-spacing:1px;
+  box-shadow:0 4px 16px rgba(120,180,230,.35);
+  animation:spUp .9s .36s cubic-bezier(.2,.8,.3,1) both;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.sp-limited b{color:#2C5588}
+.sp-limited.expired{display:none}
 
 /* ===== 开屏 ===== */
 #splash{
@@ -580,6 +600,8 @@ body.snow-mode .bgstars span{color:#BFE0FF;opacity:.5}
   <div class="sp-title">星布谷地</div>
   <div class="sp-en">PETIT PLANET COOKBOOK</div>
   <div class="sp-sub">菜谱图鉴 · 153 道</div>
+  <div class="sp-snow" id="spSnow"></div>
+  <div class="sp-limited" id="spLimited">❄ 沐雪季 · 限定 <b id="spDays">—</b> 天</div>
   <div class="sp-bar"><i></i></div>
   <div class="sp-tip">轻触任意处进入</div>
 </div>
@@ -1845,6 +1867,28 @@ syncTotal();
     s.style.animationDelay=(Math.random()*2).toFixed(1)+"s";
     box.appendChild(s);
   }
+  // 沐雪季限定：飘雪 + 倒计时
+  var snowBox=document.getElementById("spSnow");
+  if(snowBox){
+    for(var si=0; si<26; si++){
+      var fl=document.createElement("i");
+      fl.textContent=["❄","❅","❆","·"][si%4];
+      fl.style.left=(Math.random()*100).toFixed(1)+"%";
+      fl.style.fontSize=(7+Math.random()*11).toFixed(0)+"px";
+      fl.style.animationDuration=(3.5+Math.random()*3.5).toFixed(1)+"s";
+      fl.style.animationDelay=(Math.random()*3).toFixed(1)+"s";
+      snowBox.appendChild(fl);
+    }
+  }
+  var END=new Date("2027-02-22T05:59:00+08:00").getTime();
+  var daysEl=document.getElementById("spDays");
+  var limEl=document.getElementById("spLimited");
+  if(daysEl&&limEl){
+    var left=END-Date.now();
+    if(left>0){ daysEl.textContent=Math.ceil(left/86400000); }
+    else { limEl.classList.add("expired"); }
+  }
+
   var closed=false;
   function closeSp(){
     if(closed)return; closed=true;
